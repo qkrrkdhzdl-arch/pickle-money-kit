@@ -339,7 +339,7 @@
       </span>
       <span class="tx">
         <b>공모전·이벤트 현황판 PDF</b>
-        <small><span>2쪽 · 1,072건 자동 추적</span><span>D-day 관리</span></small>
+        <small><span>3쪽 · 신청 추천 탭 V2</span><span>D-day 일괄 응모</span></small>
       </span>
       <span class="get">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="m6.5 11.5 5.5 5.5 5.5-5.5"/></svg>받기
@@ -403,102 +403,6 @@
     if (!el) return;
     el.addEventListener('click', function () { hit(key); }, { capture: true, passive: true });
   });
-
-  /* ── PDF 받기: 미리보기 탭 대신 파일 저장 ──────────────────
-     같은 출처라 fetch → Blob → a.download 로 저장을 유도한다.
-     페이지가 뜨면 두 PDF를 조용히 미리 받아두어, 누르는 순간
-     클릭(사용자 제스처) 안에서 바로 저장이 시작되게 한다.
-     아직 준비 전이면 그 자리에서 받아 저장하고,
-     실패하거나 12초를 넘기면 원래 주소로 이동해 PDF를 연다. */
-  (function () {
-    var links = document.querySelectorAll('a.link-card');
-    if (!links.length) return;
-    if (!window.fetch || !window.Blob || !window.URL || !URL.createObjectURL) return;
-
-    var inflight = {}, ready = {};
-
-    function fetchPdf(url) {
-      if (ready[url]) return Promise.resolve(ready[url]);
-      if (!inflight[url]) {
-        inflight[url] = fetch(url, { credentials: 'same-origin' })
-          .then(function (r) {
-            if (!r.ok) throw new Error('HTTP ' + r.status);
-            return r.blob();
-          })
-          .then(function (b) {
-            ready[url] = b;
-            delete inflight[url];
-            return b;
-          })
-          .catch(function (e) {
-            delete inflight[url];
-            throw e;
-          });
-      }
-      return inflight[url];
-    }
-
-    function save(blob, name) {
-      try {
-        if (navigator.share && navigator.canShare && typeof File === 'function') {
-          var f = new File([blob], name, { type: 'application/pdf' });
-          if (navigator.canShare({ files: [f] })) {
-            navigator.share({ files: [f], title: name }).catch(function () {});
-            return;
-          }
-        }
-      } catch (e) {}
-
-      var dlBlob = new Blob([blob], { type: 'application/octet-stream' });
-      var objectUrl = URL.createObjectURL(dlBlob);
-      var a2 = document.createElement('a');
-      a2.href = objectUrl;
-      a2.download = name;
-      a2.rel = 'noopener';
-      a2.style.display = 'none';
-      document.body.appendChild(a2);
-      a2.click();
-      setTimeout(function () {
-        if (a2.parentNode) a2.parentNode.removeChild(a2);
-        URL.revokeObjectURL(objectUrl);
-      }, 30000);
-    }
-
-    Array.prototype.forEach.call(links, function (a) {
-      var url = a.getAttribute('href');
-      var name = a.getAttribute('download');
-      if (!url || !name) return;
-
-      a.addEventListener('click', function (ev) {
-        ev.preventDefault();
-
-        /* 미리 받아둔 파일이 있으면 클릭 안에서 바로 저장 */
-        if (ready[url]) { save(ready[url], name); return; }
-
-        var settled = false;
-        var timer = setTimeout(fallback, 12000);
-
-        function fallback() {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timer);
-          window.location.href = url;
-        }
-
-        fetchPdf(url).then(function (b) {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timer);
-          save(b, name);
-        }).catch(fallback);
-      });
-
-      /* 페이지가 뜨면 조용히 미리 받아둔다 */
-      window.addEventListener('load', function () {
-        setTimeout(function () { fetchPdf(url).catch(function () {}); }, 600);
-      });
-    });
-  })();
 
   /* ?stats=1 일 때만 통계 뷰 표시 */
   var panel = document.getElementById('stats');
