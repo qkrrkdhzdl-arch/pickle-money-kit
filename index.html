@@ -79,7 +79,7 @@
     color:var(--ink);
     word-break:keep-all;
   }
-  .intro h1 .hl{color:var(--emerald);}
+  .intro h1 .accent{color:var(--emerald);}
   .intro .sub{
     margin:9px 0 0;
     font-size:13px;line-height:1.55;font-weight:500;
@@ -306,7 +306,7 @@
   </header>
 
   <section class="intro">
-    <h1>강의팔이 말고,<br><span class="hl">진짜 굴러가는</span> 피클 세팅만 공유합니다</h1>
+    <h1>하루에 만원 기프티콘 하나씩<br><span class="accent">피클이 벌어온다!!</span></h1>
     <p class="sub">받아서 피클 채팅창에 올리면 끝나는 세팅 PDF 2종 · 무료</p>
     <p class="badge">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></svg>
@@ -317,7 +317,7 @@
   <section class="links" aria-label="무료 배포 파일">
 
     <a class="link-card" data-track="pdf_ssalmeok" href="files/ssalmeok-dashboard-pickle-guide.pdf"
-       download="쌀먹대시보드_피클_세팅프롬프트.pdf" target="_blank" rel="noopener"
+       download="쌀먹대시보드_피클_세팅프롬프트.pdf"
        aria-label="쌀먹 대시보드 세팅 PDF 받기">
       <span class="ico emerald" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5h15"/><path d="M7 19.5V11.5"/><path d="M12 19.5V5.5"/><path d="M17 19.5v-5.5"/></svg>
@@ -332,7 +332,7 @@
     </a>
 
     <a class="link-card" data-track="pdf_contest" href="files/contest-dashboard-pickle-guide.pdf"
-       download="공모전현황판_피클_세팅프롬프트.pdf" target="_blank" rel="noopener"
+       download="공모전현황판_피클_세팅프롬프트.pdf"
        aria-label="공모전·이벤트 현황판 세팅 PDF 받기">
       <span class="ico blue" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5h9v4.5a4.5 4.5 0 0 1-9 0V4.5Z"/><path d="M7.5 6H5a2.6 2.6 0 0 0 2.8 3.2"/><path d="M16.5 6H19a2.6 2.6 0 0 1-2.8 3.2"/><path d="M12 13.5v3.2"/><path d="M8.5 20h7"/><path d="M10.2 16.7h3.6l.5 3.3h-4.6l.5-3.3Z"/></svg>
@@ -349,10 +349,11 @@
   </section>
 
   <section class="steps" aria-labelledby="stepsLabel">
-    <p class="label" id="stepsLabel">사용법 3스텝</p>
-    <div class="step"><span class="n">1</span><p>위에서 <b>PDF를 받는다</b></p></div>
-    <div class="step"><span class="n">2</span><p><b>피클 채팅창에</b> 받은 파일을 올린다</p></div>
-    <div class="step"><span class="n">3</span><p><b>“이대로 세팅해 줘”</b> 보내면 끝</p></div>
+    <p class="label" id="stepsLabel">사용법 4스텝</p>
+    <div class="step"><span class="n">1</span><p><b>PDF 받구</b></p></div>
+    <div class="step"><span class="n">2</span><p><b>피클 채팅방에</b> 파일 보내주고</p></div>
+    <div class="step"><span class="n">3</span><p><b>“이대로 세팅해줘”</b> 보내면 끝!</p></div>
+    <div class="step"><span class="n">4</span><p><b>팔로우 좋아요 댓글 리포</b> 달아주면 내가 더 여기저기 돈주고 알아올게</p></div>
   </section>
 
   <a class="chat" data-track="kakao_openchat" href="https://open.kakao.com/o/gwUNzr0i"
@@ -362,12 +363,12 @@
     </span>
     <span class="tx">
       <b>피클 부업 오픈채팅방</b>
-      <small>질문 · 꿀팁 공유</small>
+      <small>혹시 더 많이 벌고 고수들은 옵챗방 와줘 같이 공부하자</small>
     </span>
     <span class="arrow" aria-hidden="true">→</span>
   </a>
 
-  <p class="foot">PDF가 바로 열리면 우측 상단 <b>공유 → 파일에 저장</b>을 눌러 주세요.<br>무료 배포 · 피클 부업일기 <a href="https://www.threads.com/@pickle.money.diary" target="_blank" rel="noopener">@pickle.money.diary</a></p>
+  <p class="foot">저장 창이 안 뜨고 PDF가 열리면 우측 상단 <b>공유 → 파일에 저장</b>을 눌러 주세요.<br>무료 배포 · 피클 부업일기 <a href="https://www.threads.com/@pickle.money.diary" target="_blank" rel="noopener">@pickle.money.diary</a></p>
 
 </main>
 <script>
@@ -401,6 +402,54 @@
     var el = document.querySelector('[data-track="' + key + '"]');
     if (!el) return;
     el.addEventListener('click', function () { hit(key); }, { capture: true, passive: true });
+  });
+
+  /* PDF 저장: 미리보기 탭 대신 파일 저장 창 유도
+     같은 출처라 fetch → Blob → a.download 가 동작하고,
+     막히거나 12초 넘으면 원래 주소로 이동해 PDF를 연다. */
+  Array.prototype.forEach.call(document.querySelectorAll('a.link-card'), function (a) {
+    a.addEventListener('click', function (ev) {
+      var url = a.getAttribute('href');
+      var name = a.getAttribute('download');
+      if (!url || !name || !window.fetch || !window.Blob || !window.URL || !URL.createObjectURL) return;
+      ev.preventDefault();
+
+      var settled = false;
+      var objectUrl = null;
+      var timer = setTimeout(fallback, 12000);
+
+      function fallback() {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }
+        window.location.href = url;
+      }
+
+      fetch(url, { cache: 'no-store', credentials: 'same-origin' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.blob();
+        })
+        .then(function (blob) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          objectUrl = URL.createObjectURL(blob);
+          var a2 = document.createElement('a');
+          a2.href = objectUrl;
+          a2.download = name;
+          a2.rel = 'noopener';
+          a2.style.display = 'none';
+          document.body.appendChild(a2);
+          a2.click();
+          setTimeout(function () {
+            if (a2.parentNode) a2.parentNode.removeChild(a2);
+            if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }
+          }, 20000);
+        })
+        .catch(fallback);
+    });
   });
 
   /* ?stats=1 일 때만 통계 뷰 표시 */
