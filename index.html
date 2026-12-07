@@ -24,6 +24,9 @@
     --gold-600:#b4740a;
     --gold-500:#e9a71c;
     --gold-200:#ffe6ad;
+    --kakao:#fee500;
+    --kakao-deep:#f2d900;
+    --kakao-ink:#191919;
     --card:#ffffff;
     --line:#d9ecf8;
   }
@@ -113,6 +116,25 @@
     padding:5px 8px;border-radius:8px;
   }
   .btn.gold .tag{background:var(--gold-500);}
+  .btn.kakao{
+    margin-top:14px;
+    border-color:var(--kakao-deep);
+    background:linear-gradient(180deg,#fff36b,var(--kakao));
+    color:var(--kakao-ink);
+    box-shadow:0 3px 0 rgba(196,164,0,.38), 0 10px 22px -14px rgba(196,164,0,.9);
+  }
+  .btn.kakao:active{box-shadow:none;}
+  .btn.kakao .ic{font-size:22px;}
+  .btn.kakao .tx b{color:var(--kakao-ink);font-size:14.2px;word-break:keep-all;overflow-wrap:break-word;}
+  .btn.kakao .tx small{color:#6b5800;}
+  .btn.kakao .tag{
+    background:var(--kakao-ink);color:var(--kakao);
+    letter-spacing:.3px;font-size:10px;
+  }
+  .btn.kakao .go{
+    flex:0 0 auto;font-size:19px;font-weight:800;line-height:1;
+    color:var(--kakao-ink);opacity:.45;padding-right:2px;
+  }
   /* steps */
   .steps{margin:15px 0 0;padding:12px 13px;background:var(--sky-100);border-radius:16px;}
   .steps h2{margin:0 0 9px;font-size:12px;font-weight:900;color:var(--sky-700);letter-spacing:-.2px;}
@@ -127,6 +149,9 @@
   .step b{font-weight:800;color:var(--sky-900);}
   .foot{margin:12px 0 0;font-size:11px;line-height:1.5;color:#7a97a8;letter-spacing:-.15px;text-align:center;}
   .foot a{color:var(--sky-500);font-weight:700;text-decoration:none;}
+  @media (max-width:379px){
+    .btn.kakao .go{display:none;}
+  }
   @media (max-height:700px){
     .card{padding:16px 15px 13px;}
     .avatar{width:46px;height:46px;}
@@ -152,6 +177,9 @@
     .btn .tx b{font-size:13px;}
     .btn .tx small{font-size:10.4px;margin-top:1px;}
     .btn .tag{font-size:9.8px;padding:4px 6px;}
+    .btn.kakao{margin-top:9px;}
+    .btn.kakao .tx b{font-size:13.2px;}
+    .btn.kakao .ic{font-size:19px;}
     .steps{margin-top:10px;padding:8px 10px;border-radius:13px;}
     .steps h2{margin-bottom:6px;font-size:11.2px;}
     .step{font-size:11.4px;gap:7px;}
@@ -205,6 +233,16 @@
       <div class="step"><span class="n">2</span><span><b>내 피클 앱 채팅창에</b> 받은 파일을 올린다</span></div>
       <div class="step"><span class="n">3</span><span><b>“이 파일대로 똑같이 세팅해 줘”</b> 보내면 끝!</span></div>
     </div>
+
+    <a class="btn kakao" href="https://open.kakao.com/o/gwUNzr0i"
+       target="_blank" rel="noopener noreferrer">
+      <span class="ic" aria-hidden="true">💬</span>
+      <span class="tx">
+        <b>피클 부업일기 오픈채팅방 입장하기</b>
+        <small>질문·실전 꿀팁·새 프롬프트 공유</small>
+      </span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
 
     <p class="foot">PDF가 바로 열리면 우측 상단 <b>공유 → 파일에 저장</b>을 눌러 주세요.<br>무료 배포용 · 피클 부업일기 <a href="https://www.threads.com/@pickle.money.diary" target="_blank" rel="noopener">@pickle.money.diary</a></p>
 
