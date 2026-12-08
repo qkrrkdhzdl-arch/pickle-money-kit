@@ -173,6 +173,9 @@
   }
   .step{display:flex;align-items:flex-start;gap:10px;}
   .step + .step{margin-top:9px;}
+  /* 사용법은 2×2로 정돈 — 줄간격·자간은 그대로 두고 배치만 바꿉니다 */
+  .steps .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;}
+  .steps .grid2 .step + .step{margin-top:0;}
   .step .n{
     flex:0 0 auto;
     width:19px;height:19px;border-radius:50%;
@@ -284,6 +287,13 @@
   .deals-title .bolt{font-size:16px;line-height:1;}
   .deals-sub{margin:4px 0 0;font-size:12px;font-weight:600;line-height:1.45;color:#5d8296;letter-spacing:-.2px;word-break:keep-all;}
   .deals-stamp{margin:6px 0 0;font-size:10.6px;font-weight:700;color:#8aa6b6;letter-spacing:-.1px;}
+  .deal-filters{display:flex;gap:6px;margin:0 0 12px;padding:0 0 2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .deal-filters::-webkit-scrollbar{display:none;}
+  .deal-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border-radius:999px;border:1px solid #dbe9f3;background:#fff;color:#5d8296;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.2px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .deal-chip b{font-size:11px;font-weight:800;color:#8aa6b6;}
+  .deal-chip.on{background:#12384f;border-color:#12384f;color:#fff;}
+  .deal-chip.on b{color:#9fc0d2;}
+  .deal[hidden]{display:none;}
   .deal-list{display:flex;flex-direction:column;gap:10px;}
   .deal{border:1px solid var(--line);border-radius:16px;padding:11px 11px 10px;background:linear-gradient(180deg,#ffffff,#fbfdff);}
   .deal-top{display:flex;gap:10px;align-items:flex-start;}
@@ -393,36 +403,32 @@
 
   <section class="steps" aria-labelledby="stepsLabel">
     <p class="label" id="stepsLabel">사용법 4스텝</p>
-    <div class="step"><span class="n">1</span><p><b>PDF 받구</b></p></div>
-    <div class="step"><span class="n">2</span><p><b>피클 채팅방에</b> 파일 보내주고</p></div>
-    <div class="step"><span class="n">3</span><p><b>“이대로 세팅해줘”</b> 보내면 끝!</p></div>
-    <div class="step"><span class="n">4</span><p><b>도움되면 주변에도 알려줘</b></p></div>
+    <div class="grid2">
+      <div class="step"><span class="n">1</span><p><b>PDF 받구</b></p></div>
+      <div class="step"><span class="n">2</span><p><b>피클 채팅방에</b> 파일 보내주고</p></div>
+      <div class="step"><span class="n">3</span><p><b>“이대로 세팅해줘”</b> 보내면 끝!</p></div>
+      <div class="step"><span class="n">4</span><p><b>도움되면 주변에도 알려줘</b></p></div>
+    </div>
   </section>
-
-  <a class="chat" data-track="kakao_openchat" href="https://open.kakao.com/o/gwUNzr0i"
-     target="_blank" rel="noopener noreferrer" aria-label="피클 부업 오픈채팅방 열기">
-    <span class="k" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="#18181B"><path d="M12 3.6c-4.72 0-8.55 3.1-8.55 6.93 0 2.42 1.5 4.55 3.83 5.9-.2.7-.66 2.4-.75 2.77-.1.45.17.44.36.32.15-.09 2.4-1.63 3.36-2.28.57.08 1.16.12 1.75.12 4.72 0 8.55-3.1 8.55-6.93S16.72 3.6 12 3.6Z"/></svg>
-    </span>
-    <span class="tx">
-      <b>피클 부업 오픈채팅방</b>
-      <small>혹시 더 욕심 생기면 여기로 와 같이 공부하자</small>
-    </span>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-
-  <p class="foot">저장 창이 안 뜨고 PDF가 열리면 우측 상단 <b>공유 → 파일에 저장</b>을 눌러 주세요.<br>무료 배포 · 피클 부업일기 <a href="https://www.threads.com/@pickle.money.diary" target="_blank" rel="noopener">@pickle.money.diary</a></p>
 
   <section class="card deals" id="deals">
     <div class="deals-head">
-      <h2 class="deals-title"><span class="bolt" aria-hidden="true">⚡</span>피클이 알려준 쿠팡 특가</h2>
-      <p class="deals-sub">지금 쿠팡에서 제일 싸게 나온 것만 골랐어요 · 정가 대비 할인 폭 순</p>
-      <p class="deals-stamp">2026-12-08 13:55 기준 · 가격·재고는 실시간으로 바뀝니다</p>
+      <h2 class="deals-title"><span class="bolt" aria-hidden="true">⚡</span>피클이 알려주는 쿠팡 특가</h2>
+      <p class="deals-sub">생필품·주방·식품·가전 16개 · 정가 대비 24~79% 할인만 골랐어요</p>
+      <p class="deals-stamp">2026-12-08 14:30 기준 · 가격·재고는 실시간으로 바뀝니다</p>
+    </div>
+
+    <div class="deal-filters" role="tablist" aria-label="상품 카테고리">
+      <button class="deal-chip on" type="button" data-filter="all" role="tab" aria-selected="true">전체 <b>16</b></button>
+      <button class="deal-chip" type="button" data-filter="home" role="tab" aria-selected="false">생활·주방 <b>6</b></button>
+      <button class="deal-chip" type="button" data-filter="food" role="tab" aria-selected="false">식품·음료 <b>4</b></button>
+      <button class="deal-chip" type="button" data-filter="digital" role="tab" aria-selected="false">가전·디지털 <b>5</b></button>
+      <button class="deal-chip" type="button" data-filter="beauty" role="tab" aria-selected="false">뷰티 <b>1</b></button>
     </div>
 
     <div class="deal-list">
 
-      <article class="deal">
+      <article class="deal" data-cat="home">
         <div class="deal-top">
           <img class="deal-thumb" src="assets/deals/locknlock.jpg" width="66" height="66" loading="lazy" alt="락앤락 대용량 실리콘 멀티 찜기 1.2L">
           <div class="deal-info">
@@ -443,7 +449,7 @@
         </div>
       </article>
 
-      <article class="deal">
+      <article class="deal" data-cat="food">
         <div class="deal-top">
           <img class="deal-thumb" src="assets/deals/tizen.jpg" width="66" height="66" loading="lazy" alt="티젠 콤부차 레몬 30개입">
           <div class="deal-info">
@@ -464,7 +470,7 @@
         </div>
       </article>
 
-      <article class="deal">
+      <article class="deal" data-cat="digital">
         <div class="deal-top">
           <img class="deal-thumb" src="assets/deals/shokz.jpg" width="66" height="66" loading="lazy" alt="샥즈 오픈핏 2+ T921">
           <div class="deal-info">
@@ -485,7 +491,7 @@
         </div>
       </article>
 
-      <article class="deal">
+      <article class="deal" data-cat="digital">
         <div class="deal-top">
           <img class="deal-thumb" src="assets/deals/syemoh.jpg" width="66" height="66" loading="lazy" alt="Syemoh 주방용 고압 스팀청소기 2500W">
           <div class="deal-info">
@@ -506,7 +512,7 @@
         </div>
       </article>
 
-      <article class="deal">
+      <article class="deal" data-cat="digital">
         <div class="deal-top">
           <img class="deal-thumb" src="assets/deals/hanil.jpg" width="66" height="66" loading="lazy" alt="한일의료기 황토 탄소순환 전기매트 싱글">
           <div class="deal-info">
@@ -527,10 +533,255 @@
         </div>
       </article>
 
+      <article class="deal" data-cat="digital">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/shinji.jpg" width="66" height="66" loading="lazy" alt="신지모루 신지글래스 강화유리 액정보호필름 4매">
+          <div class="deal-info">
+            <span class="deal-badge">로켓 · 디지털</span>
+            <h3 class="deal-name">신지모루 신지글래스 2.5D 강화유리 필름 4매</h3>
+            <div class="deal-price"><span class="deal-off">79%</span><strong>8,930원</strong><del>42,900원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>79% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:79%"></span><i class="meter-dot" style="left:79%"></i></div>
+          <div class="meter-ends"><span>정가 42,900원</span><span>지금 8,930원</span></div>
+        </div>
+        <p class="deal-note">기종 선택 필수(기본 아이폰16프로) · 내일(9일) 새벽 7시 전 도착 · 리뷰 209,750개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji73fQUpPg" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji73fQUpPg" aria-label="신지모루 필름 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
+      <article class="deal" data-cat="home">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/wok.jpg" width="66" height="66" loading="lazy" alt="케이트메이커 노르딕 티타늄 벌집 웍 30cm">
+          <div class="deal-info">
+            <span class="deal-badge">로켓직구 · 주방</span>
+            <h3 class="deal-name">케이트메이커 티타늄 벌집 웍 30cm</h3>
+            <div class="deal-price"><span class="deal-off">70%</span><strong>17,900원</strong><del>59,980원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>70% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:70%"></span><i class="meter-dot" style="left:70%"></i></div>
+          <div class="meter-ends"><span>정가 59,980원</span><span>지금 17,900원</span></div>
+        </div>
+        <p class="deal-note">30cm · 12/12(토) 도착 예정 · 리뷰 1,809개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji8gzquSs0" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji8gzquSs0" aria-label="케이트메이커 웍 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
+      <article class="deal" data-cat="food">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/gamgyul.jpg" width="66" height="66" loading="lazy" alt="14brix 이상 제주 감귤 10kg">
+          <div class="deal-info">
+            <span class="deal-badge">특가 · 과일</span>
+            <h3 class="deal-name">14brix 이상 초고당도 제주 감귤 10kg</h3>
+            <div class="deal-price"><span class="deal-off">64%</span><strong>11,900원</strong><del>33,500원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>64% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:64%"></span><i class="meter-dot" style="left:64%"></i></div>
+          <div class="meter-ends"><span>정가 33,500원</span><span>지금 11,900원</span></div>
+        </div>
+        <p class="deal-note">2,600원 쿠폰 적용가 · 12/11(금) 도착 예정 · 리뷰 585개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji8cNrgj7s" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji8cNrgj7s" aria-label="제주 감귤 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
+      <article class="deal" data-cat="beauty">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/tis.jpg" width="66" height="66" loading="lazy" alt="티스 딥 오프 클렌징 오일 280ml">
+          <div class="deal-info">
+            <span class="deal-badge">로켓 · 뷰티</span>
+            <h3 class="deal-name">티스 딥 오프 클렌징 오일 280ml</h3>
+            <div class="deal-price"><span class="deal-off">58%</span><strong>7,950원</strong><del>19,000원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>58% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:58%"></span><i class="meter-dot" style="left:58%"></i></div>
+          <div class="meter-ends"><span>정가 19,000원</span><span>지금 7,950원</span></div>
+        </div>
+        <p class="deal-note">내일(9일) 새벽 7시 전 도착 · 리뷰 64,186개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji77ni2Gu4" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji77ni2Gu4" aria-label="티스 클렌징 오일 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
+      <article class="deal" data-cat="home">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/tamsa.jpg" width="66" height="66" loading="lazy" alt="탐사 파워워시 액체 세탁세제 14L">
+          <div class="deal-info">
+            <span class="deal-badge">생필품 · 세제</span>
+            <h3 class="deal-name">탐사 파워워시 액체 세탁세제 14L</h3>
+            <div class="deal-price"><span class="deal-off">58%</span><strong>12,990원</strong><del>31,300원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>58% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:58%"></span><i class="meter-dot" style="left:58%"></i></div>
+          <div class="meter-ends"><span>정가 31,300원</span><span>지금 12,990원</span></div>
+        </div>
+        <p class="deal-note">대용량 14L · 내일(9일) 도착 · 리뷰 271,382개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji8p6Z9868" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji8p6Z9868" aria-label="탐사 세탁세제 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
+      <article class="deal" data-cat="home">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/ribens.jpg" width="66" height="66" loading="lazy" alt="리벤스 스페셜 민트 유아물티슈 100매 10세트">
+          <div class="deal-info">
+            <span class="deal-badge">생필품 · 물티슈</span>
+            <h3 class="deal-name">리벤스 스페셜 민트 물티슈 100매×10</h3>
+            <div class="deal-price"><span class="deal-off">56%</span><strong>6,970원</strong><del>15,900원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>56% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:56%"></span><i class="meter-dot" style="left:56%"></i></div>
+          <div class="meter-ends"><span>정가 15,900원</span><span>지금 6,970원</span></div>
+        </div>
+        <p class="deal-note">와우할인 · 내일(9일) 도착 · 리뷰 44,100개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji8ewLH40a" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji8ewLH40a" aria-label="리벤스 물티슈 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
+      <article class="deal" data-cat="food">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/pajang.jpg" width="66" height="66" loading="lazy" alt="남다른 전라도 파김치 1kg">
+          <div class="deal-info">
+            <span class="deal-badge">특가 · 반찬</span>
+            <h3 class="deal-name">남다른 100%국산 전라도 파김치 1kg</h3>
+            <div class="deal-price"><span class="deal-off">54%</span><strong>9,900원</strong><del>21,900원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>54% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:54%"></span><i class="meter-dot" style="left:54%"></i></div>
+          <div class="meter-ends"><span>정가 21,900원</span><span>지금 9,900원</span></div>
+        </div>
+        <p class="deal-note">와우할인 · 모레(10일) 도착 예정 · 리뷰 14,282개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji8aNGIOfA" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji8aNGIOfA" aria-label="전라도 파김치 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
+      <article class="deal" data-cat="digital">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/humid.jpg" width="66" height="66" loading="lazy" alt="홈플래닛 초음파 가습기 4L RD210">
+          <div class="deal-info">
+            <span class="deal-badge">로켓 · 가전</span>
+            <h3 class="deal-name">홈플래닛 초음파 가습기 4L (RD210)</h3>
+            <div class="deal-price"><span class="deal-off">52%</span><strong>23,690원</strong><del>49,500원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>52% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:52%"></span><i class="meter-dot" style="left:52%"></i></div>
+          <div class="meter-ends"><span>정가 49,500원</span><span>지금 23,690원</span></div>
+        </div>
+        <p class="deal-note">화이트 · 내일(9일) 새벽 7시 전 도착 · 리뷰 51,963개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji8ksS5A3o" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji8ksS5A3o" aria-label="홈플래닛 가습기 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
+      <article class="deal" data-cat="home">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/kodi.jpg" width="66" height="66" loading="lazy" alt="코디 라벤더 3겹 롤화장지 30m 30롤">
+          <div class="deal-info">
+            <span class="deal-badge">생필품 · 휴지</span>
+            <h3 class="deal-name">코디 라벤더 3겹 롤화장지 30m×30롤</h3>
+            <div class="deal-price"><span class="deal-off">43%</span><strong>11,850원</strong><del>20,900원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>43% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:43%"></span><i class="meter-dot" style="left:43%"></i></div>
+          <div class="meter-ends"><span>정가 20,900원</span><span>지금 11,850원</span></div>
+        </div>
+        <p class="deal-note">와우할인 · 내일(9일) 도착 · 리뷰 217,727개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji8mlQDWdU" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji8mlQDWdU" aria-label="코디 화장지 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
+      <article class="deal" data-cat="home">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/mop.jpg" width="66" height="66" loading="lazy" alt="잔온 발로 꾹 원터치 밀대 걸레">
+          <div class="deal-info">
+            <span class="deal-badge">와우 · 청소</span>
+            <h3 class="deal-name">잔온 발로 꾹 원터치 밀대걸레</h3>
+            <div class="deal-price"><span class="deal-off">42%</span><strong>11,320원</strong><del>19,800원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>42% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:42%"></span><i class="meter-dot" style="left:42%"></i></div>
+          <div class="meter-ends"><span>정가 19,800원</span><span>지금 11,320원</span></div>
+        </div>
+        <p class="deal-note">내일(9일) 도착 · 리뷰 760개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji8iyxJrIO" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji8iyxJrIO" aria-label="잔온 밀대걸레 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
+      <article class="deal" data-cat="food">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/idiya.jpg" width="66" height="66" loading="lazy" alt="이디야 스페셜 골드블렌드 커피믹스 280개입">
+          <div class="deal-info">
+            <span class="deal-badge">대용량 · 커피</span>
+            <h3 class="deal-name">이디야 스페셜 골드블렌드 커피믹스 280개입</h3>
+            <div class="deal-price"><span class="deal-off">24%</span><strong>34,080원</strong><del>45,000원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>24% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:24%"></span><i class="meter-dot" style="left:24%"></i></div>
+          <div class="meter-ends"><span>정가 45,000원</span><span>지금 34,080원</span></div>
+        </div>
+        <p class="deal-note">280개입 · 모레(10일) 도착 예정 · 리뷰 58,495개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji8u27mC5Y" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji8u27mC5Y" aria-label="이디야 커피믹스 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
     </div>
 
     <p class="deals-legal">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>상품 정보·할인율은 쿠팡에서 실시간으로 바뀔 수 있어요.</p>
   </section>
+
+  <a class="chat" data-track="kakao_openchat" href="https://open.kakao.com/o/gwUNzr0i"
+     target="_blank" rel="noopener noreferrer" aria-label="피클 부업 오픈채팅방 열기">
+    <span class="k" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="#18181B"><path d="M12 3.6c-4.72 0-8.55 3.1-8.55 6.93 0 2.42 1.5 4.55 3.83 5.9-.2.7-.66 2.4-.75 2.77-.1.45.17.44.36.32.15-.09 2.4-1.63 3.36-2.28.57.08 1.16.12 1.75.12 4.72 0 8.55-3.1 8.55-6.93S16.72 3.6 12 3.6Z"/></svg>
+    </span>
+    <span class="tx">
+      <b>피클 부업 오픈채팅방</b>
+      <small>혹시 더 욕심 생기면 여기로 와 같이 공부하자</small>
+    </span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+
+  <p class="foot">저장 창이 안 뜨고 PDF가 열리면 우측 상단 <b>공유 → 파일에 저장</b>을 눌러 주세요.<br>무료 배포 · 피클 부업일기 <a href="https://www.threads.com/@pickle.money.diary" target="_blank" rel="noopener">@pickle.money.diary</a></p>
 </main>
 <script>
 /* ── 방문·클릭 카운터 (Abacus, 무료·서버 없음) ──────────────────────────
@@ -685,6 +936,34 @@
     } else {
       fail();
     }
+  });
+})();
+</script>
+<script>
+/* ── 특가 카드: 할인 폭 큰 순으로 정렬 + 카테고리 필터 ───────────────── */
+(function () {
+  var list = document.querySelector('.deal-list');
+  if (!list) return;
+  var cards = Array.prototype.slice.call(list.querySelectorAll('.deal'));
+  cards.sort(function (a, b) {
+    var oa = a.querySelector('.deal-off'), ob = b.querySelector('.deal-off');
+    var pa = oa ? parseInt(oa.textContent.replace(/[^0-9]/g, ''), 10) || 0 : 0;
+    var pb = ob ? parseInt(ob.textContent.replace(/[^0-9]/g, ''), 10) || 0 : 0;
+    return pb - pa;
+  });
+  cards.forEach(function (c) { list.appendChild(c); });
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.deal-chip'));
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('on'); c.setAttribute('aria-selected', 'false'); });
+      chip.classList.add('on');
+      chip.setAttribute('aria-selected', 'true');
+      var f = chip.getAttribute('data-filter');
+      cards.forEach(function (card) {
+        card.hidden = !(f === 'all' || card.getAttribute('data-cat') === f);
+      });
+    });
   });
 })();
 </script>
