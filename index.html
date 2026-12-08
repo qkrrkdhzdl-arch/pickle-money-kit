@@ -356,6 +356,7 @@
   .deals-legal{margin:12px 0 0;padding-top:10px;border-top:1px dashed #dbe9f3;font-size:10.2px;line-height:1.55;color:#8aa6b6;letter-spacing:-.15px;word-break:keep-all;}
   .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:50;transform:translate(-50%,10px);padding:10px 16px;border-radius:999px;background:rgba(18,56,79,.94);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.2px;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);}
   .toast.show{opacity:1;transform:translate(-50%,0);}
+  .toast.tip{max-width:calc(100vw - 32px);padding:11px 16px;border-radius:14px;line-height:1.45;text-align:center;letter-spacing:-.2px;}
   @media (max-height:660px){
     .deal-thumb{width:58px;height:58px;border-radius:10px;}
     .deal{padding:9px 9px 8px;border-radius:14px;}
@@ -1353,6 +1354,124 @@
   window.addEventListener('orientationchange', schedule);
   window.addEventListener('load', schedule);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+})();
+</script>
+<script>
+/* ── PDF 받기: iOS 인앱 브라우저(WKWebView)에서 PDF가 뷰어로 바로 열리지 않고
+   파일로 저장되도록 ①fetch→Blob ②파일 공유 시트 ③octet-stream 강제 다운로드
+   순서로 처리합니다. 기존 data-track 추적(캡처 단계)과 UI는 그대로 둡니다. */
+(function () {
+  var TIP = '저장이 안 되면 우측 상단 ··· → Safari/브라우저에서 열기를 눌러주세요';
+  var cards = Array.prototype.slice.call(
+    document.querySelectorAll('a.link-card[data-track^="pdf_"]')
+  );
+  if (!cards.length) return;
+
+  /* 안내 토스트(기본 5초) — .toast 스타일 재사용 */
+  var tipEl = null, tipTimer = null;
+  function tip(msg, ms) {
+    if (!tipEl) {
+      tipEl = document.createElement('div');
+      tipEl.className = 'toast tip';
+      tipEl.setAttribute('role', 'status');
+      document.body.appendChild(tipEl);
+    }
+    tipEl.textContent = msg;
+    tipEl.classList.add('show');
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(function () { tipEl.classList.remove('show'); }, ms || 5000);
+  }
+
+  /* '받기' 텍스트 노드만 바꿔 아이콘·글자 간격·버튼 모양은 유지 */
+  function labelOf(card) {
+    var get = card.querySelector('.get');
+    if (!get) return null;
+    for (var i = get.childNodes.length - 1; i >= 0; i--) {
+      var n = get.childNodes[i];
+      if (n.nodeType === 3 && n.nodeValue && n.nodeValue.replace(/\s/g, '')) return n;
+    }
+    return null;
+  }
+
+  function hiddenAnchor(href, name, blobUrl) {
+    var a = document.createElement('a');
+    a.href = blobUrl || href;
+    a.download = name;
+    a.rel = 'noopener';
+    a.setAttribute('aria-hidden', 'true');
+    a.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;';
+    document.body.appendChild(a);
+    try { a.click(); } catch (e) { /* 안내 토스트로 보완 */ }
+    setTimeout(function () {                       /* 인앱 브라우저가 다운로드를 시작할 시간 */
+      try { if (a.parentNode) a.parentNode.removeChild(a); } catch (e) {}
+      if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }
+    }, 30000);
+  }
+
+  /* 2순위: PDF 뷰어로 열리지 않도록 octet-stream Blob으로 강제 다운로드 */
+  function forceDownload(blob, name) {
+    var url = URL.createObjectURL(new Blob([blob], { type: 'application/octet-stream' }));
+    hiddenAnchor(null, name, url);
+    tip(TIP, 5000);                                /* 3순위: 저장이 안 될 때 안내 */
+    return 'downloaded';
+  }
+
+  /* 1순위: 파일 공유 시트(→ '파일에 저장') */
+  function savePdf(blob, name) {
+    var pdf = new Blob([blob], { type: 'application/pdf' });
+    var file = null;
+    try { file = new File([pdf], name, { type: 'application/pdf' }); } catch (e) { file = null; }
+    var canShare = false;
+    if (file && navigator.canShare && navigator.share) {
+      try { canShare = navigator.canShare({ files: [file] }); } catch (e) { canShare = false; }
+    }
+    if (!canShare) return forceDownload(pdf, name);
+    return navigator.share({ files: [file], title: name }).then(function () {
+      return 'shared';
+    }, function (err) {
+      if (err && err.name === 'AbortError') return 'canceled';   /* 시트 닫기 = 정상 종료 */
+      return forceDownload(pdf, name);                           /* 미지원·차단 → 다운로드 */
+    });
+  }
+
+  cards.forEach(function (card) {
+    card.addEventListener('click', function (ev) {
+      if (ev.defaultPrevented) return;
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button > 0) return; /* 새 탭은 기본 동작 */
+      if (card.getAttribute('aria-busy') === 'true') { ev.preventDefault(); return; }     /* 중복 클릭 방지 */
+      ev.preventDefault();
+
+      var href = card.getAttribute('href');
+      var name = card.getAttribute('download') || 'pickle-guide.pdf';
+      var label = labelOf(card);
+      var original = label ? label.nodeValue : null;
+
+      card.setAttribute('aria-busy', 'true');
+      if (label) label.nodeValue = '준비 중…';
+
+      function reset() {
+        card.removeAttribute('aria-busy');
+        if (label && original !== null) label.nodeValue = original;
+      }
+      /* fetch 실패: 원래 URL로 저장 시도 + 안내 */
+      function failFallback() {
+        hiddenAnchor(href, name);
+        tip('파일을 준비하지 못했어요. ' + TIP, 5000);
+      }
+
+      fetch(href, { mode: 'same-origin', credentials: 'same-origin', cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.blob();
+        })
+        .then(function (blob) {
+          if (!blob || !blob.size) throw new Error('empty');
+          return savePdf(blob, name);
+        })
+        .then(function () { reset(); })
+        .catch(function () { reset(); failFallback(); });
+    });
+  });
 })();
 </script>
 </body>
