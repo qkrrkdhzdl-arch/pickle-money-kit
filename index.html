@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAFAFB">
 <title>피클 부업일기 · 세팅 프롬프트 무료 배포</title>
-<meta name="description" content="강의팔이 말고, 진짜 굴러가는 피클 세팅만 공유합니다. 쌀먹 대시보드·공모전 현황판 세팅 PDF 2종, 받아서 피클 채팅창에 올리면 끝.">
+<meta name="description" content="강의팔이 말고, 진짜 굴러가는 피클 세팅만 공유합니다. 쌀먹 대시보드·공모전 현황판·합격 공략 세팅 PDF 3종, 받아서 피클 채팅창에 올리면 끝.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="피클 부업일기">
-<meta property="og:title" content="피클 부업일기 · 세팅 프롬프트 2종 무료 배포">
-<meta property="og:description" content="받아서 피클 채팅창에 올리기만 하면 끝. 쌀먹 대시보드 · 공모전 현황판 세팅 PDF.">
+<meta property="og:title" content="피클 부업일기 · 세팅 프롬프트 3종 무료 배포">
+<meta property="og:description" content="받아서 피클 채팅창에 올리기만 하면 끝. 쌀먹 대시보드 · 공모전 현황판 · 합격 공략 세팅 PDF.">
 <meta property="og:image" content="assets/profile.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/profile-256.png">
@@ -30,6 +30,8 @@
     --emerald-line:#D1FAE5;
     --blue:#1D4ED8;
     --blue-soft:#EFF6FF;
+    --coral:#C2410C;
+    --coral-soft:#FFF4EC;
     --charcoal:#18181B;
     --kakao:#FEE500;
     --radius:18px;
@@ -126,6 +128,7 @@
   .ico svg{width:20px;height:20px;}
   .ico.emerald{background:var(--emerald-soft);color:var(--emerald);}
   .ico.blue{background:var(--blue-soft);color:var(--blue);}
+  .ico.coral{background:var(--coral-soft);color:var(--coral);}
   .link-card .tx{min-width:0;}
   .link-card .tx b{
     display:block;
@@ -379,9 +382,11 @@
     </div>
     <div class="grid">
       <div class="cell"><span>방문 (세션)</span><b data-stat="visits">—</b></div>
+      <div class="cell"><span>오픈채팅방</span><b data-stat="kakao_openchat">—</b></div>
       <div class="cell"><span>PDF 1 · 쌀먹</span><b data-stat="pdf_ssalmeok">—</b></div>
       <div class="cell"><span>PDF 2 · 공모전</span><b data-stat="pdf_contest">—</b></div>
-      <div class="cell"><span>오픈채팅방</span><b data-stat="kakao_openchat">—</b></div>
+      <div class="cell"><span>PDF 3 · 합격공략</span><b data-stat="pdf_strategy">—</b></div>
+      <div class="cell"><span>PDF 3종 합계</span><b data-stat="pdf_total">—</b></div>
     </div>
     <p class="rate" id="statsRate">불러오는 중…</p>
   </div>
@@ -396,7 +401,7 @@
 
   <section class="intro">
     <h1 style="font-size:clamp(19px,5.3vw,23px);line-height:1.35">루틴 시켜놓으면<br><span style="white-space:nowrap">하루에 만원, 기프티콘 2개씩</span><br><span class="accent">피클이 벌어옵니다</span></h1>
-    <p class="sub">받아서 피클 채팅창에 올리면 끝나는 세팅 PDF 2종 · 무료</p>
+    <p class="sub">받아서 피클 채팅창에 올리면 끝나는 세팅 PDF 3종 · 무료</p>
     <p class="badge">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></svg>
       <span>2026-12-08 실전 노하우 확장판</span>
@@ -429,6 +434,21 @@
       <span class="tx">
         <b>공모전·이벤트 현황판 PDF</b>
         <small><span>8쪽 · 1,000건 응모 노하우</span><span>신청 추천 + D-day 일괄 응모</span></small>
+      </span>
+      <span class="get">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="m6.5 11.5 5.5 5.5 5.5-5.5"/></svg>받기
+      </span>
+    </a>
+
+    <a class="link-card" data-track="pdf_strategy" href="files/contest-activity-strategy-pickle-guide.pdf"
+       download="공모전_대외활동_합격공략_피클_세팅프롬프트.pdf"
+       aria-label="공모전·대외활동 합격 공략 세팅 PDF 받기">
+      <span class="ico coral" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="tx">
+        <b>공모전·대외활동 합격 공략 PDF</b>
+        <small><span>8쪽 · 서류→면접·본선 합격 노하우</span><span>채점표 역산 + 인앱 현황판 세팅 프롬프트</span></small>
       </span>
       <span class="get">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="m6.5 11.5 5.5 5.5 5.5-5.5"/></svg>받기
@@ -1148,7 +1168,7 @@
   if (!already) hit('visits');
 
   /* 버튼 클릭: PDF 다운로드·새 탭 이동으로 페이지가 사라져도 keepalive로 전송 */
-  ['pdf_ssalmeok', 'pdf_contest', 'kakao_openchat'].forEach(function (key) {
+  ['pdf_ssalmeok', 'pdf_contest', 'pdf_strategy', 'kakao_openchat'].forEach(function (key) {
     var el = document.querySelector('[data-track="' + key + '"]');
     if (!el) return;
     el.addEventListener('click', function () { hit(key); }, { capture: true, passive: true });
@@ -1160,7 +1180,7 @@
   if (!/(?:^|[?&])stats=1(?:&|=|#|$)/.test(location.search)) return;
   panel.hidden = false;
 
-  var KEYS = ['visits', 'pdf_ssalmeok', 'pdf_contest', 'kakao_openchat'];
+  var KEYS = ['visits', 'pdf_ssalmeok', 'pdf_contest', 'pdf_strategy', 'kakao_openchat'];
   var cells = {};
   Array.prototype.forEach.call(panel.querySelectorAll('[data-stat]'), function (b) {
     cells[b.getAttribute('data-stat')] = b;
@@ -1207,9 +1227,14 @@
         return;
       }
       var v0 = vals[0] || 0;
+      var p1 = vals[1] || 0, p2 = vals[2] || 0, p3 = vals[3] || 0;
+      if (cells.pdf_total) {
+        cells.pdf_total.textContent = (ok === KEYS.length)
+          ? (p1 + p2 + p3).toLocaleString('ko-KR') : '—';
+      }
       rateEl.className = 'rate ok';
-      rateEl.textContent = '방문 대비 클릭 — PDF1 ' + pct(vals[1] || 0, v0) +
-        ' · PDF2 ' + pct(vals[2] || 0, v0) + ' · 오픈채팅 ' + pct(vals[3] || 0, v0) +
+      rateEl.textContent = '방문 대비 클릭 — PDF1 ' + pct(p1, v0) + ' · PDF2 ' + pct(p2, v0) +
+        ' · PDF3 ' + pct(p3, v0) + ' · 오픈채팅 ' + pct(vals[4] || 0, v0) +
         '  (' + stamp() + ')';
     });
   }
