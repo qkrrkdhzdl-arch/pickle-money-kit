@@ -283,10 +283,10 @@
   }
   /* ---- 쿠팡 특가 섹션 ---- */
   /* 첫 화면(above the fold)은 특가 제목까지만 — 뷰포트 높이에 맞춰 여백이 늘고 줄어듭니다 */
-  .card.deals{margin-top:10px;margin-top:clamp(12px,calc(100svh - 689px),200px);}
+  .card.deals{margin-top:10px;margin-top:clamp(12px,calc(100svh - 679px),200px);}
   .deals-head{margin:0 0 10px;}
   .deals-title-row{display:flex;align-items:center;gap:8px;}
-  .deals-title{margin:0;flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;font-size:clamp(13px,4.05vw,15.4px);font-weight:900;letter-spacing:-.6px;color:var(--sky-900);line-height:1.3;white-space:nowrap;}
+  .deals-title{margin:0;flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;font-size:clamp(13.5px,4.55vw,17.6px);font-weight:900;letter-spacing:-.6px;color:var(--sky-900);line-height:1.3;white-space:nowrap;}
   .deals-title .bolt{font-size:1.02em;line-height:1;flex:0 0 auto;}
   .deals-title .tx{min-width:0;overflow:hidden;text-overflow:ellipsis;}
   /* 오른쪽 아래 화살표 — 아래에 특가가 있다는 신호 */
@@ -311,7 +311,7 @@
   @media (hover:hover){
     .deals-cue:hover{border-color:#bfe0f0;box-shadow:0 3px 8px -4px rgba(18,56,79,.4);}
   }
-  .deals-sub{margin:4px 0 0;font-size:12px;font-weight:600;line-height:1.45;color:#5d8296;letter-spacing:-.2px;word-break:keep-all;}
+  .deals-sub{margin:8px 0 0;font-size:12px;font-weight:600;line-height:1.45;color:#5d8296;letter-spacing:-.2px;word-break:keep-all;}
   .deals-stamp{margin:6px 0 0;font-size:10.6px;font-weight:700;color:#8aa6b6;letter-spacing:-.1px;}
   .deal-filters{display:flex;gap:6px;margin:0 0 10px;padding:0 0 2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
   .deal-filters::-webkit-scrollbar{display:none;}
@@ -1011,6 +1011,37 @@
       filters.scrollIntoView();
     });
   }
+})();
+</script>
+<script>
+/* ── 첫 화면(above the fold) 맞춤 ─────────────────────────────────────
+   특가 제목 줄이 화면 맨아래에 딱 걸치고, 부제·필터 칩은 스크롤해야 나오게.
+   CSS의 calc(100svh - 679px)이 기본값이고, 실제 상단 콘텐츠 높이·폰트 로딩에
+   맞춰 인라인으로 보정합니다. */
+(function () {
+  var section = document.getElementById('deals');
+  if (!section) return;
+  var head = section.querySelector('.deals-title-row');
+  if (!head) return;
+  var GAP = 6, MIN = 12, MAX = 200, raf = 0;
+
+  function fit() {
+    section.style.marginTop = '0px';
+    var pageTop = head.getBoundingClientRect().top + window.pageYOffset;
+    var m = window.innerHeight - GAP - head.offsetHeight - pageTop;
+    m = Math.max(MIN, Math.min(MAX, Math.round(m)));
+    section.style.marginTop = m + 'px';
+  }
+  function schedule() {
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = 0; fit(); });
+  }
+
+  fit();
+  window.addEventListener('resize', schedule);
+  window.addEventListener('orientationchange', schedule);
+  window.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
 })();
 </script>
 </body>
