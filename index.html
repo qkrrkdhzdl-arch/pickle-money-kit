@@ -275,43 +275,52 @@
     .badge{margin-top:10px;}
     .links{margin-top:16px;gap:8px;}
     .link-card{padding:12px 14px;}
-    .steps{margin-top:14px;padding:13px 14px 12px;}
+    .steps{margin-top:12px;padding:11px 14px 10px;}
     .steps .label{margin-bottom:8px;}
     .step + .step{margin-top:6px;}
-    .chat{margin-top:13px;padding:12px 14px;}
+    .chat{margin-top:9px;padding:10px 14px;}
     .foot{margin-top:10px;}
   }
   /* ---- 쿠팡 특가 섹션 ---- */
   /* 첫 화면(above the fold)은 특가 제목까지만 — 뷰포트 높이에 맞춰 여백이 늘고 줄어듭니다 */
-  .card.deals{margin-top:10px;margin-top:clamp(12px,calc(100svh - 679px),200px);}
+  .card.deals{margin-top:10px;margin-top:clamp(12px,calc(100svh - 648px),200px);}
   .deals-head{margin:0 0 10px;}
   .deals-title-row{display:flex;align-items:center;gap:8px;}
   .deals-title{margin:0;flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;font-size:clamp(13px,4.35vw,17.6px);font-weight:900;letter-spacing:-.6px;color:var(--sky-900);line-height:1.3;white-space:nowrap;}
   .deals-title .bolt{font-size:1.02em;line-height:1;flex:0 0 auto;}
   .deals-title .tx{min-width:0;overflow:hidden;text-overflow:ellipsis;}
-  /* 오른쪽 아래 화살표 — 아래에 특가가 있다는 신호 */
+  /* 오른쪽 아래 화살표 — 아래에 특가가 있다는 신호 (코랄 레드로 확실히 튀게) */
   .deals-cue{
-    flex:0 0 auto;width:30px;height:30px;padding:0;border-radius:999px;
+    flex:0 0 auto;width:32px;height:32px;padding:0;border:0;border-radius:999px;
     display:inline-flex;align-items:center;justify-content:center;
-    border:1px solid #dbe9f3;background:#fff;color:#2f7ea3;cursor:pointer;
-    box-shadow:0 1px 2px rgba(18,56,79,.07);
+    background:linear-gradient(180deg,#ff4d4d 0%,#e63946 100%);
+    color:#fff;cursor:pointer;
+    box-shadow:0 2px 6px -1px rgba(230,57,70,.42), 0 7px 16px -7px rgba(230,57,70,.65), inset 0 1px 0 rgba(255,255,255,.34);
     -webkit-tap-highlight-color:transparent;
-    transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
+    animation:cuePulse 2.1s ease-in-out infinite;
+    transition:transform .14s ease,filter .14s ease;
   }
-  .deals-cue:active{transform:scale(.93);}
-  .deals-cue svg{width:14px;height:19px;display:block;overflow:visible;}
-  .deals-cue .chev{animation:cueDown 1.5s cubic-bezier(.45,0,.25,1) infinite;}
-  .deals-cue .chev2{animation-delay:.18s;}
+  .deals-cue:active{transform:scale(.92);}
+  .deals-cue svg{width:15px;height:20px;display:block;overflow:visible;filter:drop-shadow(0 1px 0 rgba(140,18,28,.4));}
+  .deals-cue .chev{stroke-width:2.8;animation:cueDown 1.35s cubic-bezier(.4,0,.3,1) infinite;}
+  .deals-cue .chev2{animation-delay:.16s;}
   @keyframes cueDown{
-    0%{transform:translateY(-2.4px);opacity:.4;}
-    42%{transform:translateY(1.6px);opacity:1;}
-    74%{transform:translateY(3.6px);opacity:.15;}
-    100%{transform:translateY(-2.4px);opacity:.4;}
+    0%{transform:translateY(-2.6px);opacity:.55;}
+    38%{transform:translateY(2.2px);opacity:1;}
+    70%{transform:translateY(4.6px);opacity:.18;}
+    100%{transform:translateY(-2.6px);opacity:.55;}
+  }
+  @keyframes cuePulse{
+    0%,100%{box-shadow:0 2px 6px -1px rgba(230,57,70,.42), 0 7px 16px -7px rgba(230,57,70,.65), 0 0 0 0 rgba(230,57,70,.32), inset 0 1px 0 rgba(255,255,255,.34);}
+    50%{box-shadow:0 3px 10px -1px rgba(230,57,70,.52), 0 8px 18px -7px rgba(230,57,70,.7), 0 0 0 6px rgba(230,57,70,0), inset 0 1px 0 rgba(255,255,255,.34);}
   }
   @media (hover:hover){
-    .deals-cue:hover{border-color:#bfe0f0;box-shadow:0 3px 8px -4px rgba(18,56,79,.4);}
+    .deals-cue:hover{filter:saturate(1.08) brightness(1.04);transform:translateY(-1px);}
   }
-  .deals-sub{margin:8px 0 0;font-size:12px;font-weight:600;line-height:1.45;color:#5d8296;letter-spacing:-.2px;word-break:keep-all;}
+  /* 부제는 제목 줄 아래 GAP(24px)+2px에 고정 — 첫 화면에서는 화면 밖으로 완전히 내려가
+     반쯤 잘려 보이지 않고, 스크롤하면 제목과 26px 간격으로 자연스럽게 나타납니다.
+     (자바스크립트로 위치를 계산하지 않으므로 스크롤·주소창 접힘과 무관하게 고정) */
+  .deals-sub{margin:26px 0 0;font-size:12px;font-weight:600;line-height:1.45;color:#5d8296;letter-spacing:-.2px;word-break:keep-all;}
   .deals-stamp{margin:6px 0 0;font-size:10.6px;font-weight:700;color:#8aa6b6;letter-spacing:-.1px;}
   .deal-filters{display:flex;gap:6px;margin:0 0 10px;padding:0 0 2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
   .deal-filters::-webkit-scrollbar{display:none;}
@@ -356,7 +365,7 @@
     .btn-copy{padding:9px 11px;font-size:11.8px;}
     .deals-legal{font-size:9.8px;}
   }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;}.deals-cue .chev{animation:none!important;}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}.deals-cue,.deals-cue .chev{animation:none!important;}}
 </style>
 </head>
 <body>
@@ -1015,24 +1024,31 @@
 </script>
 <script>
 /* ── 첫 화면(above the fold) 맞춤 ─────────────────────────────────────
-   특가 제목 줄이 화면 맨아래에 딱 걸치고, 부제·필터 칩은 스크롤해야 나오게.
-   CSS의 calc(100svh - 679px)이 기본값이고, 실제 상단 콘텐츠 높이·폰트 로딩에
-   맞춰 인라인으로 보정합니다. */
+   특가 제목 줄 아래 24px 여백(GAP)을 비우고 부제·필터 칩은 스크롤해야 나오게.
+   제목이 화면 밑바닥에 아슬아슬하게 걸치지 않도록 18px 위로 당깁니다.
+   CSS의 calc(100svh - 648px)이 기본값이고, 실제 상단 콘텐츠 높이·폰트 로딩에
+   맞춰 인라인으로 보정합니다. (계산은 모두 페이지 좌표 기준·스크롤과 무관) */
 (function () {
   var section = document.getElementById('deals');
   if (!section) return;
   var head = section.querySelector('.deals-title-row');
   if (!head) return;
-  var GAP = 6, MIN = 12, MAX = 200, raf = 0, late = 0;
+  var GAP = 24, MIN = 10, MAX = 200, raf = 0, late = 0, lastW = window.innerWidth;
 
   function fit() {
     section.style.marginTop = '0px';
+    /* rect.top + pageYOffset = 페이지 좌표 → 스크롤 위치와 무관하게 항상 같은 값 */
     var pageTop = head.getBoundingClientRect().top + window.pageYOffset;
     var m = window.innerHeight - GAP - head.offsetHeight - pageTop;
     m = Math.max(MIN, Math.min(MAX, Math.round(m)));
     section.style.marginTop = m + 'px';
   }
   function schedule() {
+    /* 스크롤 중 모바일 주소창이 접혀 innerHeight가 바뀌어도 목록이 흔들리지 않도록,
+       이미 스크롤한 상태에서는 폭 변화(회전 등)일 때만 다시 맞춥니다. */
+    var w = window.innerWidth;
+    if (window.pageYOffset > 4 && Math.abs(w - lastW) < 2) return;
+    lastW = w;
     if (!raf) raf = requestAnimationFrame(function () { raf = 0; fit(); });
     clearTimeout(late);
     late = setTimeout(fit, 200);   /* 툴바가 접히는 등 늦게 바뀌는 뷰포트 높이 대비 */
