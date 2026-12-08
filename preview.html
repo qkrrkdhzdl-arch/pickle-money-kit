@@ -10,13 +10,12 @@
 </style>
 </head>
 <body>
-<div id="frame"><iframe id="f" src="./index.html" title="mobile preview"></iframe></div>
+<div id="frame"><iframe id="f" src="./index.html?v=17" title="mobile preview"></iframe></div>
 <script>
   var p = new URLSearchParams(location.search);
   var y = Number(p.get('y') || 0);
   var cb = p.get('cb');
   var f = document.getElementById('f');
-  if (cb) { f.src = './index.html?cb=' + encodeURIComponent(cb); }
   f.addEventListener('load', function () {
     try { f.contentWindow.scrollTo(0, y); } catch (e) {}
   });
