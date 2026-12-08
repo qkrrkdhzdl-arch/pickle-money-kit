@@ -277,6 +277,49 @@
     .chat{margin-top:13px;padding:12px 14px;}
     .foot{margin-top:10px;}
   }
+  /* ---- 쿠팡 특가 섹션 ---- */
+  .card.deals{margin-top:14px;}
+  .deals-head{margin:0 0 12px;}
+  .deals-title{margin:0;display:flex;align-items:center;gap:6px;font-size:17px;font-weight:900;letter-spacing:-.55px;color:var(--sky-900);line-height:1.25;}
+  .deals-title .bolt{font-size:16px;line-height:1;}
+  .deals-sub{margin:4px 0 0;font-size:12px;font-weight:600;line-height:1.45;color:#5d8296;letter-spacing:-.2px;word-break:keep-all;}
+  .deals-stamp{margin:6px 0 0;font-size:10.6px;font-weight:700;color:#8aa6b6;letter-spacing:-.1px;}
+  .deal-list{display:flex;flex-direction:column;gap:10px;}
+  .deal{border:1px solid var(--line);border-radius:16px;padding:11px 11px 10px;background:linear-gradient(180deg,#ffffff,#fbfdff);}
+  .deal-top{display:flex;gap:10px;align-items:flex-start;}
+  .deal-thumb{flex:0 0 auto;width:66px;height:66px;border-radius:12px;object-fit:cover;background:#f1f7fb;border:1px solid #e6f1f9;}
+  .deal-info{min-width:0;flex:1 1 auto;}
+  .deal-badge{display:inline-block;font-size:10px;font-weight:900;letter-spacing:-.1px;color:#c2410c;background:#fff1e8;border:1px solid #ffdcc6;padding:2px 6px;border-radius:6px;}
+  .deal-name{margin:5px 0 0;font-size:13px;line-height:1.35;font-weight:800;letter-spacing:-.35px;color:#12384f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .deal-price{margin-top:5px;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;}
+  .deal-off{font-size:15px;font-weight:900;color:#e04343;letter-spacing:-.5px;}
+  .deal-price strong{font-size:16px;font-weight:900;color:#12384f;letter-spacing:-.6px;}
+  .deal-price del{font-size:11.5px;font-weight:600;color:#9db3c0;letter-spacing:-.1px;}
+  .meter{margin-top:9px;padding:8px 9px 7px;border:1px solid #e6f1f9;border-radius:11px;background:#f6fafd;}
+  .meter-top{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:800;color:#6b8ea1;letter-spacing:-.1px;}
+  .meter-top b{font-size:10.5px;color:#e04343;}
+  .meter-track{position:relative;height:8px;margin:6px 0 5px;border-radius:6px;background:#e3edf4;}
+  .meter-fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#3fb984 0%,#b7c74a 45%,#e8a72c 72%,#e04343 100%);}
+  .meter-dot{position:absolute;top:50%;width:11px;height:11px;margin-left:-5.5px;transform:translateY(-50%);border-radius:50%;background:#fff;border:2.5px solid #12384f;box-shadow:0 1px 3px rgba(18,56,79,.28);}
+  .meter-ends{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#8aa6b6;letter-spacing:-.1px;}
+  .deal-note{margin:8px 0 0;font-size:11px;font-weight:700;line-height:1.45;color:#5d8296;letter-spacing:-.2px;}
+  .deal-actions{display:flex;gap:7px;margin-top:9px;}
+  .deal-buy{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 8px;border-radius:12px;text-decoration:none;color:#fff;font-size:13px;font-weight:900;letter-spacing:-.3px;background:linear-gradient(180deg,#ef5350,#e03e3e);box-shadow:0 2px 0 rgba(170,36,36,.35);transition:transform .08s ease,box-shadow .12s ease;}
+  .deal-buy:active{transform:translateY(1px);box-shadow:none;}
+  .btn-copy{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:4px;padding:11px 13px;border-radius:12px;border:1.5px solid var(--sky-200);background:#fff;color:var(--sky-700);font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.2px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .btn-copy.copied{border-color:#bfe4f8;background:#eff9ff;color:var(--sky-500);}
+  .deals-legal{margin:12px 0 0;padding-top:10px;border-top:1px dashed #dbe9f3;font-size:10.2px;line-height:1.55;color:#8aa6b6;letter-spacing:-.15px;word-break:keep-all;}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:50;transform:translate(-50%,10px);padding:10px 16px;border-radius:999px;background:rgba(18,56,79,.94);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.2px;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);}
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  @media (max-height:660px){
+    .deal-thumb{width:58px;height:58px;border-radius:10px;}
+    .deal{padding:9px 9px 8px;border-radius:14px;}
+    .deal-name{font-size:12.4px;}
+    .deal-price strong{font-size:15px;}
+    .deal-buy{padding:9px 8px;font-size:12.4px;}
+    .btn-copy{padding:9px 11px;font-size:11.8px;}
+    .deals-legal{font-size:9.8px;}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
 </style>
 </head>
@@ -370,6 +413,124 @@
 
   <p class="foot">저장 창이 안 뜨고 PDF가 열리면 우측 상단 <b>공유 → 파일에 저장</b>을 눌러 주세요.<br>무료 배포 · 피클 부업일기 <a href="https://www.threads.com/@pickle.money.diary" target="_blank" rel="noopener">@pickle.money.diary</a></p>
 
+  <section class="card deals" id="deals">
+    <div class="deals-head">
+      <h2 class="deals-title"><span class="bolt" aria-hidden="true">⚡</span>피클이 알려준 쿠팡 특가</h2>
+      <p class="deals-sub">지금 쿠팡에서 제일 싸게 나온 것만 골랐어요 · 정가 대비 할인 폭 순</p>
+      <p class="deals-stamp">2026-12-08 13:55 기준 · 가격·재고는 실시간으로 바뀝니다</p>
+    </div>
+
+    <div class="deal-list">
+
+      <article class="deal">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/locknlock.jpg" width="66" height="66" loading="lazy" alt="락앤락 대용량 실리콘 멀티 찜기 1.2L">
+          <div class="deal-info">
+            <span class="deal-badge">쿠폰특가 · 주방용품</span>
+            <h3 class="deal-name">락앤락 대용량 실리콘 멀티 찜기 1.2L, 블루</h3>
+            <div class="deal-price"><span class="deal-off">58%</span><strong>11,830원</strong><del>28,500원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>58% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:58%"></span><i class="meter-dot" style="left:58%"></i></div>
+          <div class="meter-ends"><span>정가 28,500원</span><span>지금 11,830원</span></div>
+        </div>
+        <p class="deal-note">와우쿠폰 적용가 · 내일(9일) 새벽 도착 · 리뷰 449개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji6Az7xJiS" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji6Az7xJiS" aria-label="락앤락 찜기 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
+      <article class="deal">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/tizen.jpg" width="66" height="66" loading="lazy" alt="티젠 콤부차 레몬 30개입">
+          <div class="deal-info">
+            <span class="deal-badge">베스트 · 식품</span>
+            <h3 class="deal-name">티젠 콤부차 레몬, 5g · 30개입</h3>
+            <div class="deal-price"><span class="deal-off">56%</span><strong>9,180원</strong><del>21,000원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>56% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:56%"></span><i class="meter-dot" style="left:56%"></i></div>
+          <div class="meter-ends"><span>정가 21,000원</span><span>지금 9,180원</span></div>
+        </div>
+        <p class="deal-note">무료배송 · 내일(9일) 새벽 도착 · 리뷰 115,135개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji6DcGR43M" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji6DcGR43M" aria-label="티젠 콤부차 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
+      <article class="deal">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/shokz.jpg" width="66" height="66" loading="lazy" alt="샥즈 오픈핏 2+ T921">
+          <div class="deal-info">
+            <span class="deal-badge">로켓직구 · 음향기기</span>
+            <h3 class="deal-name">샥즈 오픈핏 2+ T921, 실버</h3>
+            <div class="deal-price"><span class="deal-off">51%</span><strong>134,000원</strong><del>274,000원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>51% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:51%"></span><i class="meter-dot" style="left:51%"></i></div>
+          <div class="meter-ends"><span>정가 274,000원</span><span>지금 134,000원</span></div>
+        </div>
+        <p class="deal-note">로켓직구 무상보증 · 12/12(토) 도착 예정 · 리뷰 640개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji6FBSwYpM" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji6FBSwYpM" aria-label="샥즈 오픈핏 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
+      <article class="deal">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/syemoh.jpg" width="66" height="66" loading="lazy" alt="Syemoh 주방용 고압 스팀청소기 2500W">
+          <div class="deal-info">
+            <span class="deal-badge">핫딜 · 생활가전</span>
+            <h3 class="deal-name">Syemoh 고압 스팀청소기 2500W</h3>
+            <div class="deal-price"><span class="deal-off">56%</span><strong>26,900원</strong><del>62,000원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>56% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:56%"></span><i class="meter-dot" style="left:56%"></i></div>
+          <div class="meter-ends"><span>정가 62,000원</span><span>지금 26,900원</span></div>
+        </div>
+        <p class="deal-note">화이트 · 할인 5일 남음 · 12/12(토) 도착 예정 · 리뷰 3,803개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji6Hxc6FGu" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji6Hxc6FGu" aria-label="Syemoh 스팀청소기 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
+      <article class="deal">
+        <div class="deal-top">
+          <img class="deal-thumb" src="assets/deals/hanil.jpg" width="66" height="66" loading="lazy" alt="한일의료기 황토 탄소순환 전기매트 싱글">
+          <div class="deal-info">
+            <span class="deal-badge">겨울특가 · 생활가전</span>
+            <h3 class="deal-name">한일의료기 황토 전기매트, 싱글</h3>
+            <div class="deal-price"><span class="deal-off">56%</span><strong>69,000원</strong><del>159,800원</del></div>
+          </div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>정가 대비 할인</span><b>56% ↓</b></div>
+          <div class="meter-track"><span class="meter-fill" style="width:56%"></span><i class="meter-dot" style="left:56%"></i></div>
+          <div class="meter-ends"><span>정가 159,800원</span><span>지금 69,000원</span></div>
+        </div>
+        <p class="deal-note">95×195cm 새 상품가 · 내일(9일) 도착 · 리뷰 13,217개</p>
+        <div class="deal-actions">
+          <a class="deal-buy" href="https://link.coupang.com/a/ji6IXg3SIm" target="_blank" rel="noopener noreferrer sponsored"><span aria-hidden="true">🛒</span>쿠팡 특가 보러가기</a>
+          <button class="btn-copy" type="button" data-url="https://link.coupang.com/a/ji6IXg3SIm" aria-label="한일의료기 전기매트 링크 복사"><span aria-hidden="true">🔗</span><span class="cp-label">복사</span></button>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="deals-legal">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>상품 정보·할인율은 쿠팡에서 실시간으로 바뀔 수 있어요.</p>
+  </section>
 </main>
 <script>
 /* ── 방문·클릭 카운터 (Abacus, 무료·서버 없음) ──────────────────────────
@@ -467,6 +628,64 @@
   if (refreshBtn) refreshBtn.addEventListener('click', load);
   load();
   setInterval(function () { if (!document.hidden) load(); }, 60000);
+})();
+</script>
+<script>
+(function () {
+  var toastEl = null, toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      toastEl.setAttribute('role', 'status');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function markCopied(btn) {
+    var label = btn.querySelector('.cp-label');
+    btn.classList.add('copied');
+    if (label) {
+      var prev = label.textContent;
+      label.textContent = '복사됨';
+      setTimeout(function () { label.textContent = prev; btn.classList.remove('copied'); }, 1600);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.btn-copy') : null;
+    if (!btn) return;
+    var url = btn.getAttribute('data-url') || '';
+    if (!url) return;
+    var done = function () { markCopied(btn); toast('쿠팡 링크를 복사했어요'); };
+    var fail = function () { toast('복사가 안 됐어요. 버튼을 길게 눌러 링크를 복사해 주세요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(function () {
+        if (legacyCopy(url)) { done(); } else { fail(); }
+      });
+    } else if (legacyCopy(url)) {
+      done();
+    } else {
+      fail();
+    }
+  });
 })();
 </script>
 </body>
