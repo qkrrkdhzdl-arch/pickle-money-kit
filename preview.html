@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>preview</title>
+<style>
+  html,body{margin:0;background:#e9e9ee;}
+  .wrap{display:flex;justify-content:flex-start;gap:10px;padding:6px;}
+  iframe{border:0;background:#FAFAFB;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.12);transform-origin:0 0;}
+  .cap{font:600 11px/1.4 -apple-system,sans-serif;color:#333;margin:2px 0 4px;}
+  .col{display:flex;flex-direction:column;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="col"><div class="cap" id="cap1"></div><iframe id="f1"></iframe></div>
+  <div class="col"><div class="cap" id="cap2"></div><iframe id="f2"></iframe></div>
+</div>
+<script>
+  var p = new URLSearchParams(location.search);
+  var v = p.get('v') || String(Date.now());
+  var z = Number(p.get('z') || 1);
+  function set(id, capId, w, h) {
+    var f = document.getElementById(id);
+    f.width = w; f.height = h;
+    f.style.transform = 'scale(' + z + ')';
+    f.style.marginBottom = (h * z - h) + 'px';
+    f.style.marginRight = (w * z - w) + 'px';
+    f.setAttribute('scrolling', 'no');
+    f.src = 'index.html?v=' + encodeURIComponent(v);
+    document.getElementById(capId).textContent = w + ' x ' + h;
+  }
+  set('f1', 'cap1', Number(p.get('w1') || 390), Number(p.get('h1') || 844));
+  set('f2', 'cap2', Number(p.get('w2') || 375), Number(p.get('h2') || 812));
+</script>
+</body>
+</html>
