@@ -479,6 +479,7 @@
       <div class="cell"><span>PDF 1 · 쌀먹</span><b data-stat="pdf_ssalmeok">—</b></div>
       <div class="cell"><span>PDF 2 · 공모전</span><b data-stat="pdf_contest">—</b></div>
       <div class="cell"><span>PDF 3 · 합격공략</span><b data-stat="pdf_strategy">—</b></div>
+      <div class="cell"><span>Coupang · 리뷰</span><b data-stat="coupang_review_pdf">—</b></div>
       <div class="cell"><span>PDF 3종 합계</span><b data-stat="pdf_total">—</b></div>
       <div class="cell"><span>피클 초대</span><b data-stat="pickle_invite">—</b></div>
     </div>
@@ -673,7 +674,7 @@
   if (!already) hit('visits');
 
   /* 버튼 클릭: PDF 다운로드·새 탭 이동으로 페이지가 사라져도 keepalive로 전송 */
-  ['pdf_ssalmeok', 'pdf_contest', 'pdf_strategy', 'kakao_openchat', 'pickle_invite'].forEach(function (key) {
+  ['pdf_ssalmeok', 'pdf_contest', 'pdf_strategy', 'coupang_review_pdf', 'kakao_openchat', 'pickle_invite'].forEach(function (key) {
     var el = document.querySelector('[data-track="' + key + '"]');
     if (!el) return;
     el.addEventListener('click', function () { hit(key); }, { capture: true, passive: true });
@@ -685,7 +686,7 @@
   if (!/(?:^|[?&])stats=1(?:&|=|#|$)/.test(location.search)) return;
   panel.hidden = false;
 
-  var KEYS = ['visits', 'pdf_ssalmeok', 'pdf_contest', 'pdf_strategy', 'kakao_openchat', 'pickle_invite'];
+  var KEYS = ['visits', 'pdf_ssalmeok', 'pdf_contest', 'pdf_strategy', 'coupang_review_pdf', 'kakao_openchat', 'pickle_invite'];
   var cells = {};
   Array.prototype.forEach.call(panel.querySelectorAll('[data-stat]'), function (b) {
     cells[b.getAttribute('data-stat')] = b;
