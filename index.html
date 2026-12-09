@@ -143,6 +143,22 @@
     word-break:keep-all;
   }
   .link-card .tx small span{display:block;}
+  /* 우측 열: 스레드 첫 소개일 + 받기 버튼을 세로로 쌓아 좁은 화면에서도 부제를 밀지 않게 */
+  .side{
+    flex:0 0 auto;
+    display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+  }
+  .since{
+    display:inline-block;
+    padding:2px 6px 3px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:#FAFAFB;
+    font-size:10px;font-weight:600;line-height:1.15;letter-spacing:-.01em;
+    color:var(--ink-2);
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
   .get{
     flex:0 0 auto;
     display:inline-flex;align-items:center;gap:3px;
@@ -268,6 +284,8 @@
     .ico{width:38px;height:38px;border-radius:11px;}
     .link-card .tx b{font-size:13.8px;}
     .link-card .tx small{font-size:11.4px;}
+    .side{gap:5px;}
+    .since{font-size:9.6px;padding:2px 5px 3px;}
     .get{padding:6px 9px;font-size:10.5px;}
   }
   @media (max-height:720px){
@@ -404,7 +422,7 @@
     <p class="sub">받아서 피클 채팅창에 올리면 끝나는 세팅 PDF 3종 · 무료</p>
     <p class="badge">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></svg>
-      <span>2026-12-08 실전 노하우 확장판</span>
+      <span>2026-12-09 실전 노하우 확장판</span>
     </p>
   </section>
 
@@ -420,8 +438,11 @@
         <b>쌀먹 대시보드 세팅 PDF</b>
         <small><span>8쪽 · 설문 9곳 실전 노하우</span><span>패널별 출금 팁 + 세팅 프롬프트</span></small>
       </span>
-      <span class="get">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="m6.5 11.5 5.5 5.5 5.5-5.5"/></svg>받기
+      <span class="side">
+        <span class="since">12-07 소개</span>
+        <span class="get">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="m6.5 11.5 5.5 5.5 5.5-5.5"/></svg>받기
+        </span>
       </span>
     </a>
 
@@ -435,8 +456,11 @@
         <b>공모전·이벤트 현황판 PDF</b>
         <small><span>8쪽 · 1,000건 응모 노하우</span><span>신청 추천 + D-day 일괄 응모</span></small>
       </span>
-      <span class="get">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="m6.5 11.5 5.5 5.5 5.5-5.5"/></svg>받기
+      <span class="side">
+        <span class="since">12-07 소개</span>
+        <span class="get">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="m6.5 11.5 5.5 5.5 5.5-5.5"/></svg>받기
+        </span>
       </span>
     </a>
 
@@ -450,8 +474,11 @@
         <b>공모전·대외활동 합격 공략 PDF</b>
         <small><span>8쪽 · 서류→면접·본선 합격 노하우</span><span>채점표 역산 + 인앱 현황판 세팅 프롬프트</span></small>
       </span>
-      <span class="get">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="m6.5 11.5 5.5 5.5 5.5-5.5"/></svg>받기
+      <span class="side">
+        <span class="since">12-08 소개</span>
+        <span class="get">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="m6.5 11.5 5.5 5.5 5.5-5.5"/></svg>받기
+        </span>
       </span>
     </a>
 
