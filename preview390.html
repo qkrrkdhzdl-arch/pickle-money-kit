@@ -7,7 +7,8 @@ document.addEventListener("DOMContentLoaded", function () {
   var q = new URLSearchParams(location.search);
   var w = parseInt(q.get("w") || "390", 10), h = parseInt(q.get("h") || "844", 10);
   var f = document.createElement("iframe");
-  f.width = w; f.height = h; f.src = "index.html?v=deals60";
+  f.width = w; f.height = h; var to = q.get("to");
+  f.src = "index.html?v=deals60" + (to ? "#" + to : "");
   f.addEventListener("load", function () {
     try {
       var d = f.contentDocument, s = d.createElement("style");
