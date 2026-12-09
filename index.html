@@ -355,7 +355,7 @@
   .card.deals{margin-top:16px;}
   .deals-head{margin:0 0 12px;text-align:center;}
   .deals-title-row{display:flex;align-items:center;gap:8px;}
-  .deals-title{margin:0;flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;font-size:clamp(13px,4.35vw,17.6px);font-weight:900;letter-spacing:-.6px;color:var(--sky-900);line-height:1.3;white-space:nowrap;}
+  .deals-title{margin:0;flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;font-size:clamp(14px,4.5vw,18px);font-weight:900;letter-spacing:-.6px;color:var(--sky-900);line-height:1.3;white-space:nowrap;}
   .deals-title .bolt{font-size:1.02em;line-height:1;flex:0 0 auto;}
   .deals-title .tx{min-width:0;overflow:hidden;text-overflow:ellipsis;}
   /* 오른쪽 아래 화살표 — 아래에 특가가 있다는 신호 (코랄 레드로 확실히 튀게) */
@@ -576,15 +576,9 @@
   <section class="card deals" id="deals">
     <div class="deals-head">
       <div class="deals-title-row">
-        <h2 class="deals-title"><span class="bolt" aria-hidden="true">⚡</span><span class="tx">피클이 알려주는 실시간 마감임박 쿠팡특가</span></h2>
-        <button class="deals-cue" type="button" id="dealsCue" aria-label="아래 특가 상품 목록으로 이동">
-          <svg viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path class="chev chev1" d="M6.5 9.5 12 15l5.5-5.5"/>
-            <path class="chev chev2" d="M6.5 17.5 12 23l5.5-5.5"/>
-          </svg>
-        </button>
+        <h2 class="deals-title"><span class="tx">피클이 알려주는 실시간 마감임박 쿠팡특가</span></h2>
       </div>
-      <p class="deals-scrollhint"><span class="hint-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>아래로 내려 실시간 특가 확인</p>
+      <p class="deals-scrollhint">아래로 내려 실시간 특가 확인</p>
       <p class="deals-sub">생필품·주방·식품·가전·뷰티 60개 · 할인 폭 큰 순</p>
       <p class="deals-stamp">2026-12-10 02:40 기준 · 가격·재고는 실시간으로 바뀝니다</p>
     </div>
