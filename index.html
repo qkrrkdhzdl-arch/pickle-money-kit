@@ -62,48 +62,54 @@
   /* ── 프로필 + 히어로(한 덩어리) ───────────── */
   .top{position:relative;}
   .profile{display:flex;align-items:center;gap:13px;min-height:50px;}
-  /* 우측 상단 · 피클 초대장 박스 (프로필 오른쪽 끝 ~ 히어로 2줄 옆까지) */
+  /* 우측 상단 · 피클 초대장 (프로필 오른쪽) — 컴팩트한 프로덕트 위젯 */
   .invite{
     position:absolute;top:0;right:0;z-index:2;
-    width:118px;height:122px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
-    padding:10px 8px;
-    border-radius:19px;
-    background:linear-gradient(180deg,#FFFFFF 0%,#F1FCF7 100%);
-    border:1px solid var(--emerald-line);
-    box-shadow:0 1px 2px rgba(24,24,27,.05), 0 10px 20px -12px rgba(4,120,87,.5);
+    width:110px;height:86px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    padding:9px 9px;
+    border-radius:13px;
+    background:#FFFFFF;
+    border:1px solid #E2E8F0;
+    box-shadow:0 1px 2px rgba(15,23,42,.05), 0 6px 14px -10px rgba(15,23,42,.22);
     text-decoration:none;
-    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease, background-color .16s ease;
     -webkit-user-select:none;user-select:none;
   }
-  .invite:active{transform:scale(.975);box-shadow:0 1px 2px rgba(24,24,27,.05);}
-  .invite:focus-visible{outline:2px solid var(--emerald);outline-offset:2px;}
-  .invite .spark{width:18px;height:18px;color:var(--emerald);opacity:.85;}
+  .invite:active{transform:scale(.98);box-shadow:0 1px 2px rgba(15,23,42,.05);}
+  .invite:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  .invite .row{display:flex;align-items:center;gap:5px;}
+  .invite .mark{width:13px;height:13px;flex:0 0 auto;color:#94A3B8;}
   .invite .t{
-    font-size:12.5px;font-weight:800;letter-spacing:-.03em;line-height:1.2;
-    color:var(--emerald);white-space:nowrap;
+    font-size:11.5px;font-weight:600;letter-spacing:-.025em;line-height:1.2;
+    color:#0F172A;white-space:nowrap;
   }
   .invite .pill{
-    display:inline-flex;align-items:center;gap:2px;
-    margin-top:1px;padding:3px 7px 3px 8px;
-    border-radius:999px;
-    background:var(--emerald);color:#fff;
-    font-size:10px;font-weight:700;letter-spacing:-.005em;line-height:1.3;white-space:nowrap;
-    box-shadow:0 3px 8px -4px rgba(4,120,87,.75);
+    display:inline-flex;align-items:center;gap:3px;
+    padding:3px 7px;
+    border-radius:6px;
+    background:#F8FAFC;
+    border:1px solid #E2E8F0;
+    color:#334155;
+    font-size:10px;font-weight:600;letter-spacing:-.005em;line-height:1.25;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
   }
-  .invite .pill svg{width:8px;height:8px;opacity:.9;}
+  .invite .pill svg{width:8px;height:8px;flex:0 0 auto;color:var(--emerald);opacity:.95;}
+  @media (hover:hover){
+    .invite:hover{background:#FCFDFE;border-color:#CBD5E1;box-shadow:0 1px 2px rgba(15,23,42,.05), 0 8px 18px -10px rgba(15,23,42,.26);}
+  }
   @media (max-width:389px){
     .intro h1{font-size:clamp(18px,5vw,20px)!important;}
-    .invite{width:114px;height:118px;}
+    .invite{width:106px;height:84px;}
   }
   @media (max-width:359px){
     .profile{gap:10px;}
-    .top .intro h1{padding-right:112px;}
+    .top .intro h1{padding-right:104px;}
     .top .intro h1 .keep{white-space:normal;}
-    .invite{width:104px;height:110px;border-radius:17px;}
-    .invite .spark{width:16px;height:16px;}
-    .invite .t{font-size:11.5px;}
-    .invite .pill{font-size:9.5px;padding:2px 6px 2px 7px;}
+    .invite{width:98px;height:80px;border-radius:12px;gap:7px;}
+    .invite .mark{width:12px;height:12px;}
+    .invite .t{font-size:11px;}
+    .invite .pill{font-size:9.5px;padding:3px 6px;}
     .intro h1 .keep{white-space:normal;}
   }
   .avatar{
@@ -222,42 +228,6 @@
     .link-card:hover .get{background:var(--charcoal);color:#fff;}
   }
 
-  /* ── 사용법 ───────────────────────────────── */
-  .steps{
-    margin-top:12px;
-    padding:12px 16px 11px;
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    box-shadow:var(--shadow);
-  }
-  .steps .label{
-    margin:0 0 9px;
-    font-size:10.5px;font-weight:700;letter-spacing:.06em;
-    color:var(--ink-3);text-transform:uppercase;
-  }
-  .step{display:flex;align-items:flex-start;gap:8px;}
-  .step + .step{margin-top:9px;}
-  /* 사용법은 2×2로 정돈 — 줄간격·자간은 그대로 두고 배치만 바꿉니다 */
-  .steps .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;}
-  .steps .grid2 .step + .step{margin-top:0;}
-  .step .n{
-    flex:0 0 auto;
-    width:19px;height:19px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    margin-top:1px;
-    background:#F4F4F5;border:1px solid var(--line);
-    font-size:10.5px;font-weight:700;color:var(--ink-2);
-    font-variant-numeric:tabular-nums;
-  }
-  .step p{
-    margin:0;font-size:12.6px;line-height:1.45;letter-spacing:-.01em;
-    color:var(--ink-2);
-    word-break:keep-all;
-    text-wrap:balance;
-  }
-  .step p b{font-weight:700;color:var(--ink);}
-
   /* ── 오픈채팅 CTA ─────────────────────────── */
   .chat{
     margin-top:12px;
@@ -342,9 +312,6 @@
     .badge{margin-top:10px;}
     .links{margin-top:16px;gap:8px;}
     .link-card{padding:12px 14px;}
-    .steps{margin-top:12px;padding:11px 14px 10px;}
-    .steps .label{margin-bottom:8px;}
-    .step + .step{margin-top:6px;}
     .chat{margin-top:9px;padding:10px 14px;}
     .foot{margin-top:10px;}
   }
@@ -468,8 +435,10 @@
   <a class="invite" href="https://pickle.com/i/YPWMYTVNX8QS" target="_blank" rel="noopener noreferrer"
      data-track="pickle_invite"
      aria-label="피클 초대장 · Get box — 피클 초대 링크 열기">
-    <svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l1.9 4.6 4.9 1.9-4.9 1.9L12 16.2l-1.9-4.6L5.2 9.7l4.9-1.9z"/><path d="M18.6 15.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
-    <span class="t">피클 초대장</span>
+    <span class="row">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V9.5Z"/><path d="M3 9.5h18M12 9.5V20.5"/><path d="M12 9.5H8.9a2.15 2.15 0 1 1 0-4.3c1.7 0 3.1 4.3 3.1 4.3Zm0 0h3.1a2.15 2.15 0 1 0 0-4.3c-1.7 0-3.1 4.3-3.1 4.3Z"/></svg>
+      <span class="t">피클 초대장</span>
+    </span>
     <span class="pill">Get box
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
     </span>
@@ -541,16 +510,6 @@
       </span>
     </a>
 
-  </section>
-
-  <section class="steps" aria-labelledby="stepsLabel">
-    <p class="label" id="stepsLabel">사용법 4스텝</p>
-    <div class="grid2">
-      <div class="step"><span class="n">1</span><p><b>PDF 받구</b></p></div>
-      <div class="step"><span class="n">2</span><p><b>피클 채팅방에</b><br>파일 보내주고</p></div>
-      <div class="step"><span class="n">3</span><p><b>“이대로 세팅해줘”</b><br>보내면 끝!</p></div>
-      <div class="step"><span class="n">4</span><p><b>도움되면 주변에도 알려줘</b></p></div>
-    </div>
   </section>
 
   <a class="chat" data-track="kakao_openchat" href="https://open.kakao.com/o/gwUNzr0i"
