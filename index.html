@@ -61,6 +61,38 @@
 
   /* ── 프로필 ───────────────────────────────── */
   .profile{display:flex;align-items:center;gap:13px;}
+  /* 우측 상단 · 피클 초대 미니 박스 */
+  .invite{
+    margin-left:auto;flex:0 0 auto;
+    display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;
+    padding:8px 11px;
+    border-radius:14px;
+    background:linear-gradient(180deg,#FFFFFF 0%,#F3FDF8 100%);
+    border:1px solid var(--emerald-line);
+    box-shadow:0 1px 2px rgba(24,24,27,.05), 0 8px 16px -11px rgba(4,120,87,.45);
+    text-decoration:none;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    -webkit-user-select:none;user-select:none;
+  }
+  .invite:active{transform:scale(.975);box-shadow:0 1px 2px rgba(24,24,27,.05);}
+  .invite:focus-visible{outline:2px solid var(--emerald);outline-offset:2px;}
+  .invite .l1{
+    display:flex;align-items:center;gap:4px;
+    font-size:11.5px;font-weight:700;letter-spacing:-.025em;line-height:1.2;
+    color:var(--emerald);white-space:nowrap;
+  }
+  .invite .l1 svg{flex:0 0 auto;}
+  .invite .l1 .spark{width:11px;height:11px;}
+  .invite .l1 .out{width:9px;height:9px;opacity:.55;margin-left:1px;}
+  .invite .l2{
+    font-size:9.5px;font-weight:600;letter-spacing:-.01em;line-height:1.2;
+    color:rgba(4,120,87,.62);white-space:nowrap;
+  }
+  @media (max-width:359px){
+    .profile{gap:10px;}
+    .invite{padding:7px 9px;}
+    .invite .l2{display:none;}
+  }
   .avatar{
     width:50px;height:50px;border-radius:50%;flex:0 0 auto;
     object-fit:cover;background:#EFF6FF;
@@ -405,6 +437,7 @@
       <div class="cell"><span>PDF 2 · 공모전</span><b data-stat="pdf_contest">—</b></div>
       <div class="cell"><span>PDF 3 · 합격공략</span><b data-stat="pdf_strategy">—</b></div>
       <div class="cell"><span>PDF 3종 합계</span><b data-stat="pdf_total">—</b></div>
+      <div class="cell"><span>피클 초대</span><b data-stat="pickle_invite">—</b></div>
     </div>
     <p class="rate" id="statsRate">불러오는 중…</p>
   </div>
@@ -415,6 +448,16 @@
       <div class="name">피클 부업일기</div>
       <div class="handle">@pickle.money.diary</div>
     </div>
+    <a class="invite" href="https://pickle.com/i/YPWMYTVNX8QS" target="_blank" rel="noopener noreferrer"
+       data-track="pickle_invite"
+       aria-label="나만의 AI 에이전트 피클 초대하기 — 피클에 가입하면 서로의 피클끼리 이야기할 수 있어요">
+      <span class="l1">
+        <svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l1.9 4.6 4.9 1.9-4.9 1.9L12 16.2l-1.9-4.6L5.2 9.7l4.9-1.9z"/><path d="M18.6 15.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+        <span>피클 초대하기</span>
+        <svg class="out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+      </span>
+      <span class="l2">피클끼리 대화할 수 있어요</span>
+    </a>
   </header>
 
   <section class="intro">
@@ -1195,7 +1238,7 @@
   if (!already) hit('visits');
 
   /* 버튼 클릭: PDF 다운로드·새 탭 이동으로 페이지가 사라져도 keepalive로 전송 */
-  ['pdf_ssalmeok', 'pdf_contest', 'pdf_strategy', 'kakao_openchat'].forEach(function (key) {
+  ['pdf_ssalmeok', 'pdf_contest', 'pdf_strategy', 'kakao_openchat', 'pickle_invite'].forEach(function (key) {
     var el = document.querySelector('[data-track="' + key + '"]');
     if (!el) return;
     el.addEventListener('click', function () { hit(key); }, { capture: true, passive: true });
@@ -1207,7 +1250,7 @@
   if (!/(?:^|[?&])stats=1(?:&|=|#|$)/.test(location.search)) return;
   panel.hidden = false;
 
-  var KEYS = ['visits', 'pdf_ssalmeok', 'pdf_contest', 'pdf_strategy', 'kakao_openchat'];
+  var KEYS = ['visits', 'pdf_ssalmeok', 'pdf_contest', 'pdf_strategy', 'kakao_openchat', 'pickle_invite'];
   var cells = {};
   Array.prototype.forEach.call(panel.querySelectorAll('[data-stat]'), function (b) {
     cells[b.getAttribute('data-stat')] = b;
@@ -1262,6 +1305,7 @@
       rateEl.className = 'rate ok';
       rateEl.textContent = '방문 대비 클릭 — PDF1 ' + pct(p1, v0) + ' · PDF2 ' + pct(p2, v0) +
         ' · PDF3 ' + pct(p3, v0) + ' · 오픈채팅 ' + pct(vals[4] || 0, v0) +
+        ' · 피클 초대 ' + pct(vals[5] || 0, v0) +
         '  (' + stamp() + ')';
     });
   }
