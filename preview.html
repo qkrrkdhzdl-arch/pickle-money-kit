@@ -6,15 +6,43 @@
 <style>
   html,body{margin:0;background:#e9e9ee;}
   .wrap{padding:8px;}
-  iframe{border:0;background:#FAFAFB;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.12);transform:scale(2);transform-origin:0 0;}
+  iframe{border:0;background:#FAFAFB;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.12);}
   .cap{font:600 11px/1.4 -apple-system,sans-serif;color:#333;margin:0 0 4px;}
-  .box{width:780px;height:900px;overflow:hidden;}
+  .z2 iframe{transform:scale(2);transform-origin:0 0;}
+  .z2 .box{width:780px;height:900px;overflow:hidden;}
+  .z15 iframe{transform:scale(1.5);transform-origin:0 0;}
+  .z15 .box{width:585px;height:720px;overflow:hidden;}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="cap">390 × 844 · 2x</div>
-  <div class="box"><iframe id="f1" width="390" height="844" src="./?v=inv2"></iframe></div>
+  <div class="cap">390 × 844 · 상단 2x</div>
+  <div class="box z2box"><iframe id="f1" width="390" height="844" src="./?v=inv3"></iframe></div>
 </div>
+<div class="wrap">
+  <div class="cap">390 × 844 · 하단 배너 1.5x</div>
+  <div class="box z15box"><iframe id="f2" width="390" height="844" src="./?v=inv3"></iframe></div>
+</div>
+<script>
+  document.getElementById('f1').style.transform = 'scale(2)';
+  document.getElementById('f1').style.transformOrigin = '0 0';
+  document.getElementById('f1').parentNode.style.width = '780px';
+  document.getElementById('f1').parentNode.style.height = '900px';
+  document.getElementById('f1').parentNode.style.overflow = 'hidden';
+  var f2 = document.getElementById('f2');
+  f2.style.transform = 'scale(1.5)';
+  f2.style.transformOrigin = '0 0';
+  f2.parentNode.style.width = '585px';
+  f2.parentNode.style.height = '720px';
+  f2.parentNode.style.overflow = 'hidden';
+  f2.addEventListener('load', function () {
+    try {
+      var d = f2.contentDocument, w = f2.contentWindow;
+      var chat = d.querySelector('.chat');
+      var top = chat.getBoundingClientRect().top + w.scrollY - 120;
+      setTimeout(function () { w.scrollTo(0, top); }, 400);
+    } catch (e) {}
+  });
+</script>
 </body>
 </html>
