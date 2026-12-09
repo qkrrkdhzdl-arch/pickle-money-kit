@@ -1478,7 +1478,7 @@
       try { canShare = navigator.canShare({ files: [file] }); } catch (e) { canShare = false; }
     }
     if (!canShare) return forceDownload(pdf, name);
-    return navigator.share({ files: [file], title: name }).then(function () {
+    return navigator.share({ files: [file] }).then(function () {
       return 'shared';
     }, function (err) {
       if (err && err.name === 'AbortError') return 'canceled';   /* 시트 닫기 = 정상 종료 */
