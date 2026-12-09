@@ -450,6 +450,19 @@
     .deals-legal{font-size:9.8px;}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;}.deals-cue,.deals-cue .chev,.deals-scrollhint .hint-chev{animation:none!important;}}
+  .guide-card{margin-top:16px;padding:18px 18px 16px;border-radius:18px;background:#fff;border:1px solid #e4e4e7;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+  .guide-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .guide-head b{font-size:15px;color:#18181b;letter-spacing:-.02em}
+  .guide-head span{font-size:11.5px;font-weight:700;color:#059669;background:#ecfdf5;padding:3px 9px;border-radius:999px}
+  .guide-steps{display:grid;gap:10px}
+  .g-step{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:13px;background:#fafafa;border:1px solid #f4f4f5}
+  .g-num{flex:0 0 26px;height:26px;border-radius:8px;background:#18181b;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .g-tx{flex:1;min-width:0}
+  .g-tx strong{display:block;font-size:13.5px;color:#18181b;margin-bottom:2px}
+  .g-tx small{display:block;font-size:12px;color:#71717a;line-height:1.4}
+  .g-btn{flex:0 0 auto;font-size:12px;font-weight:700;padding:7px 11px;border-radius:9px;border:1px solid #d4d4d8;background:#fff;color:#18181b;cursor:pointer;white-space:nowrap}
+  .g-btn:active{transform:scale(.97)}
+  .g-btn.accent{background:#10b981;border-color:#10b981;color:#fff}
 </style>
 </head>
 <body>
@@ -590,6 +603,45 @@
     </span>
     <span class="arrow" aria-hidden="true">→</span>
   </a>
+
+  <section class="guide-card" aria-label="30초 세팅 가이드">
+    <div class="guide-head">
+      <b>⚡ 30초 세팅 가이드</b>
+      <span>따라만 하세요</span>
+    </div>
+    <div class="guide-steps">
+      <div class="g-step">
+        <span class="g-num">1</span>
+        <div class="g-tx">
+          <strong>파일 다운 후</strong>
+          <small>위 4종 중 원하는 세팅 PDF를 저장해요</small>
+        </div>
+      </div>
+      <div class="g-step">
+        <span class="g-num">2</span>
+        <div class="g-tx">
+          <strong>피클 채팅창에 입력</strong>
+          <small>다운받은 파일을 채팅창에 그대로 올려요</small>
+        </div>
+      </div>
+      <div class="g-step">
+        <span class="g-num">3</span>
+        <div class="g-tx">
+          <strong>세팅 요청 문구 입력</strong>
+          <small>"이대로 세팅하고 실행해 줘" 상세 문구가 복사돼요</small>
+        </div>
+        <button class="g-btn" type="button" id="copyGuideBtn">복사</button>
+      </div>
+      <div class="g-step">
+        <span class="g-num">4</span>
+        <div class="g-tx">
+          <strong>사용 후 주변에 알려주기</strong>
+          <small>스레드(@pickle.money.diary) 링크를 공유해 주세요</small>
+        </div>
+        <button class="g-btn accent" type="button" id="shareThreadsBtn">공유</button>
+      </div>
+    </div>
+  </section>
 
 
   <p class="foot">저장 창이 안 뜨고 PDF가 열리면 우측 상단 <b>공유 → 파일에 저장</b>을 눌러 주세요.<br>무료 배포 · 피클 부업일기 <a href="https://www.threads.com/@pickle.money.diary" target="_blank" rel="noopener">@pickle.money.diary</a></p>
@@ -914,6 +966,75 @@
         .catch(function () { reset(); failFallback(); });
     });
   });
+})();
+</script>
+<script>
+(function () {
+  var PROMPT_TEXT = '첨부한 PDF 설명서 내용대로 내 환경에 맞게 그대로 세팅하고 바로 실행해 줘. 필요한 내 정보가 있으면 먼저 물어봐!';
+  var THREADS_URL = 'https://www.threads.com/@pickle.money.diary?igshid=NTc4MTIwNjQ2YQ==';
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function flashToast(msg) {
+    var el = document.querySelector('.toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  var copyBtn = document.getElementById('copyGuideBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      copyText(PROMPT_TEXT).then(function () {
+        var orig = copyBtn.textContent;
+        copyBtn.textContent = '복사됨';
+        flashToast('피클 세팅 요청 문구가 복사되었어요');
+        setTimeout(function () { copyBtn.textContent = orig; }, 1800);
+      });
+    });
+  }
+
+  var shareBtn = document.getElementById('shareThreadsBtn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({
+          title: '피클 부업일기 (@pickle.money.diary)',
+          text: '피클 세팅 프롬프트 무료 공유 스레드예요!',
+          url: THREADS_URL
+        }).catch(function () {});
+        return;
+      }
+      copyText(THREADS_URL).then(function () {
+        var orig = shareBtn.textContent;
+        shareBtn.textContent = '복사됨';
+        flashToast('스레드 계정 링크가 복사되었어요');
+        setTimeout(function () { shareBtn.textContent = orig; }, 1800);
+      });
+    });
+  }
 })();
 </script>
 </body>
