@@ -229,13 +229,25 @@
     -webkit-tap-highlight-color:transparent;
   }
   .get svg{width:11px;height:11px;}
+  .get.warm{
+    border-color:rgba(225,29,72,.28);
+    background:linear-gradient(180deg,#FFFDFD 0%,#FFEFEF 100%);
+    color:#BE123C;
+    box-shadow:0 1px 0 rgba(255,255,255,.95) inset, 0 2px 4px rgba(225,29,72,.16), 0 6px 14px -3px rgba(225,29,72,.38);
+  }
   .link-card:active .get{transform:translateY(1px);box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 1px 2px rgba(4,120,87,.16);}
+  .link-card:active .get.warm{box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 1px 2px rgba(225,29,72,.2);}
   @media (hover:hover){
     .link-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:var(--line-strong);}
     .link-card:hover .get{
       background:linear-gradient(180deg,var(--emerald) 0%,#046B4E 100%);
       border-color:var(--emerald);color:#fff;
       box-shadow:0 1px 0 rgba(255,255,255,.2) inset, 0 2px 3px rgba(4,120,87,.24), 0 6px 12px -5px rgba(4,120,87,.5);
+    }
+    .link-card:hover .get.warm{
+      background:linear-gradient(180deg,#E11D48 0%,#BE123C 100%);
+      border-color:#BE123C;color:#fff;
+      box-shadow:0 1px 0 rgba(255,255,255,.2) inset, 0 2px 4px rgba(225,29,72,.26), 0 6px 14px -4px rgba(225,29,72,.5);
     }
   }
 
@@ -585,7 +597,7 @@
       </span>
       <span class="side">
         <span class="since">12-10 소개</span>
-        <span class="get">
+        <span class="get warm">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="m6.5 11.5 5.5 5.5 5.5-5.5"/></svg>받기
         </span>
       </span>
