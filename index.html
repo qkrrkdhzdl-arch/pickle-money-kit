@@ -62,55 +62,29 @@
   /* ── 프로필 + 히어로(한 덩어리) ───────────── */
   .top{position:relative;}
   .profile{display:flex;align-items:center;gap:13px;min-height:50px;}
-  /* 우측 상단 · 피클 초대장 (프로필 오른쪽) — 컴팩트한 프로덕트 위젯 */
+  /* 우측 상단 · 쿠팡 파트너스 대가성 문구 상자 (프로필 오른쪽) */
   .invite{
     position:absolute;top:0;right:0;z-index:2;
-    width:110px;height:86px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-    padding:9px 9px;
+    width:138px;min-height:78px;
+    display:flex;align-items:center;justify-content:center;
+    padding:10px 11px;
     border-radius:13px;
     background:linear-gradient(168deg,#232E3C 0%,#151D2A 46%,#0E1420 100%);
     border:1px solid rgba(255,255,255,.10);
     box-shadow:0 1px 1px rgba(2,6,23,.14), 0 10px 20px -14px rgba(2,6,23,.60);
-    text-decoration:none;
-    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
-    -webkit-user-select:none;user-select:none;
-  }
-  .invite:active{transform:scale(.98);box-shadow:0 1px 1px rgba(2,6,23,.14), 0 4px 10px -8px rgba(2,6,23,.5);}
-  .invite:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
-  .invite .row{display:flex;align-items:center;gap:5px;}
-  .invite .mark{width:13px;height:13px;flex:0 0 auto;color:#34D399;}
-  .invite .t{
-    font-size:11.5px;font-weight:650;letter-spacing:-.028em;line-height:1.2;
-    color:#FFFFFF;white-space:nowrap;
-  }
-  .invite .pill{
-    display:inline-flex;align-items:center;gap:3px;
-    padding:3px 7px;
-    border-radius:6px;
-    background:#34D399;
-    border:1px solid #34D399;
-    color:#052E16;
-    font-size:10px;font-weight:700;letter-spacing:-.005em;line-height:1.25;white-space:nowrap;
-    font-variant-numeric:tabular-nums;
-    box-shadow:0 1px 0 rgba(255,255,255,.28) inset;
-  }
-  .invite .pill svg{width:8px;height:8px;flex:0 0 auto;color:#052E16;opacity:1;stroke-width:3.2;}
-  @media (hover:hover){
-    .invite:hover{background:linear-gradient(168deg,#28343F 0%,#1A2331 46%,#111826 100%);border-color:rgba(255,255,255,.16);box-shadow:0 1px 1px rgba(2,6,23,.16), 0 12px 24px -14px rgba(2,6,23,.66);}
+    color:#E2E8F0;
+    font-size:10px;font-weight:500;line-height:1.42;letter-spacing:-.025em;
+    text-align:left;word-break:keep-all;
   }
   @media (max-width:389px){
     .intro h1{font-size:clamp(18px,5vw,20px)!important;}
-    .invite{width:106px;height:84px;}
+    .invite{width:130px;padding:9px 10px;font-size:9.6px;}
   }
   @media (max-width:359px){
     .profile{gap:10px;}
-    .top .intro h1{padding-right:104px;}
+    .top .intro h1{padding-right:126px;}
     .top .intro h1 .keep{white-space:normal;}
-    .invite{width:98px;height:80px;border-radius:12px;gap:7px;}
-    .invite .mark{width:12px;height:12px;}
-    .invite .t{font-size:11px;}
-    .invite .pill{font-size:9.5px;padding:3px 6px;}
+    .invite{width:120px;min-height:72px;padding:8px 9px;border-radius:12px;font-size:9px;line-height:1.38;}
     .intro h1 .keep{white-space:normal;}
   }
   .avatar{
@@ -480,8 +454,6 @@
 <body>
 <main class="page">
 
-  <p style="margin:0 0 12px;padding:9px 12px;text-align:center;font-size:13px;line-height:1.5;color:#C2410C;font-weight:700;letter-spacing:-.01em;word-break:keep-all;background:#FFF4EC;border:1px solid #FED7AA;border-radius:10px;">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-
   <div class="stats" id="stats" hidden>
     <div class="row">
       <span class="t">📈 실시간 카운터 · 통계 뷰</span>
@@ -509,17 +481,9 @@
     </div>
   </header>
 
-  <a class="invite" href="https://pickle.com/i/YPWMYTVNX8QS" target="_blank" rel="noopener noreferrer"
-     data-track="pickle_invite"
-     aria-label="피클 초대장 · Get box — 피클 초대 링크 열기">
-    <span class="row">
-      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V9.5Z"/><path d="M3 9.5h18M12 9.5V20.5"/><path d="M12 9.5H8.9a2.15 2.15 0 1 1 0-4.3c1.7 0 3.1 4.3 3.1 4.3Zm0 0h3.1a2.15 2.15 0 1 0 0-4.3c-1.7 0-3.1 4.3-3.1 4.3Z"/></svg>
-      <span class="t">피클 초대장</span>
-    </span>
-    <span class="pill">Get box
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
-    </span>
-  </a>
+  <aside class="invite" aria-label="쿠팡 파트너스 대가성 문구">
+    이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+  </aside>
 
   <section class="intro">
     <h1 style="font-size:clamp(19px,5.3vw,23px);line-height:1.35">루틴 시켜놓으면<br><span class="keep">하루에 만원, 기프티콘 2개씩</span><br><span class="accent">피클이 벌어옵니다</span></h1>
