@@ -112,7 +112,11 @@
   }
   .link-card:active{transform:scale(.988);box-shadow:0 1px 2px rgba(24,24,27,.05);}
   .link-card:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
-  .ico{
+  .link-card.featured{
+    border:1.5px solid rgba(29,78,216,.35);
+    box-shadow:0 2px 6px rgba(29,78,216,.06), 0 14px 28px -18px rgba(29,78,216,.28);
+  }
+  .ic, .ico{
     width:40px;height:40px;border-radius:12px;
     display:flex;align-items:center;justify-content:center;
     flex:0 0 auto;
@@ -209,12 +213,12 @@
 
   <section class="intro">
     <h1>먼저 받아 쓰는 프롬프트 내역</h1>
-    <p class="sub">새 프롬프트와 패치는 REDDIT, DEVPOST, THREADS보다 카톡방에 먼저 올라옵니다.</p>
+    <p class="sub">새 프롬프트와 패치는<br>REDDIT, DEVPOST, THREADS보다 카톡방에 먼저 올라옵니다.</p>
   </section>
 
   <!-- 최신 선공개가 위로, 이전 내역은 아래로 -->
   <section class="links" aria-label="카톡방 선공개 목록">
-    <a class="link-card"
+    <a class="link-card featured"
        href="../files/threads-audit-prompt-guide.pdf"
        download="스레드_성장_자문보고서_뮤즈_프롬프트_V2.pdf"
        data-track="room_pdf_threads_v2">
@@ -243,7 +247,7 @@
         <small>기댓값 자동 탐색·신청 추천·중복 차단 (10쪽)</small>
       </span>
       <span class="side">
-        <span class="since">12-09 선공개 · 스레드 반영</span>
+        <span class="since">12-09 선공개 · 12-10 스레드 반영</span>
         <span class="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>받기</span>
       </span>
     </a>
