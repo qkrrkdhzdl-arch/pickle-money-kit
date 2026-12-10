@@ -62,29 +62,38 @@
   /* ── 프로필 + 히어로(한 덩어리) ───────────── */
   .top{position:relative;}
   .profile{display:flex;align-items:center;gap:13px;min-height:50px;}
-  /* 우측 상단 · 쿠팡 파트너스 대가성 문구 상자 (프로필 오른쪽) */
+  /* 우측 상단 · 쿠팡 파트너스 대가성 문구 상자 (검은색+초록 포인트 유지) */
   .invite{
     position:absolute;top:0;right:0;z-index:2;
-    width:138px;min-height:78px;
-    display:flex;align-items:center;justify-content:center;
-    padding:10px 11px;
+    width:138px;min-height:80px;
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;
+    padding:9px 11px;
     border-radius:13px;
     background:linear-gradient(168deg,#232E3C 0%,#151D2A 46%,#0E1420 100%);
-    border:1px solid rgba(255,255,255,.10);
+    border:1px solid rgba(52,211,153,.28);
     box-shadow:0 1px 1px rgba(2,6,23,.14), 0 10px 20px -14px rgba(2,6,23,.60);
     color:#E2E8F0;
-    font-size:10px;font-weight:500;line-height:1.42;letter-spacing:-.025em;
+    font-size:9.8px;font-weight:500;line-height:1.4;letter-spacing:-.025em;
     text-align:left;word-break:keep-all;
   }
+  .invite .cp-tag{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:9px;font-weight:700;letter-spacing:-.01em;
+    color:#34D399;line-height:1;
+  }
+  .invite .cp-tag::before{
+    content:"";width:5px;height:5px;border-radius:50%;background:#34D399;flex:0 0 auto;
+  }
+  .invite b{color:#FFFFFF;font-weight:700;}
   @media (max-width:389px){
     .intro h1{font-size:clamp(18px,5vw,20px)!important;}
-    .invite{width:130px;padding:9px 10px;font-size:9.6px;}
+    .invite{width:130px;padding:8px 10px;font-size:9.4px;}
   }
   @media (max-width:359px){
     .profile{gap:10px;}
     .top .intro h1{padding-right:126px;}
     .top .intro h1 .keep{white-space:normal;}
-    .invite{width:120px;min-height:72px;padding:8px 9px;border-radius:12px;font-size:9px;line-height:1.38;}
+    .invite{width:120px;min-height:74px;padding:7px 9px;border-radius:12px;font-size:8.8px;line-height:1.36;gap:4px;}
     .intro h1 .keep{white-space:normal;}
   }
   .avatar{
@@ -482,7 +491,8 @@
   </header>
 
   <aside class="invite" aria-label="쿠팡 파트너스 대가성 문구">
-    이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    <span class="cp-tag">쿠팡 파트너스 안내</span>
+    <span>이 게시물은 <b>쿠팡 파트너스</b> 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
   </aside>
 
   <section class="intro">
