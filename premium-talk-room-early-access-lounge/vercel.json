@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/premium-kakaotalk-room",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/premium-kakaotalk-room/",
+      "destination": "/index.html"
+    }
+  ]
+}
