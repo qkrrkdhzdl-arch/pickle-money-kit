@@ -164,11 +164,13 @@
   .link-card:active{transform:scale(.988);box-shadow:0 1px 2px rgba(24,24,27,.05);}
   .link-card:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
 
-  /* 스레드 미공개: 카카오톡 PREMIUM 완전 흑색+골드 테마 + 쉬머 애니메이션 */
+  /* 스레드 미공개: 특별한 선공개 카드 포인트 (상단 골드 윤기 + 진한 골드 글로우) */
   .link-card.unreleased{
-    background:linear-gradient(145deg,#0D0E10 0%,#060608 100%);
-    border:1.5px solid rgba(245,210,122,.50);
-    box-shadow:0 2px 8px rgba(0,0,0,.35), 0 14px 28px -16px rgba(0,0,0,.85), 0 0 18px -6px rgba(245,210,122,.24);
+    background:
+      radial-gradient(110% 95% at 88% 0%, rgba(243,215,139,.14) 0%, transparent 58%),
+      linear-gradient(145deg,#12110E 0%,#060608 100%);
+    border:1.5px solid rgba(243,215,139,.66);
+    box-shadow:0 2px 10px rgba(0,0,0,.45), 0 16px 32px -16px rgba(0,0,0,.92), 0 0 24px -4px rgba(243,215,139,.34);
     color:#fff;
     animation:goldPulse 3.2s ease-in-out infinite;
   }
@@ -242,10 +244,15 @@
     font-variant-numeric:tabular-nums;
   }
   .unreleased .since{
-    border-color:rgba(223,188,109,.44);
-    background:rgba(223,188,109,.14);
-    color:#E7C87D;
+    border-color:rgba(243,215,139,.56);
+    background:rgba(243,215,139,.15);
+    color:#F5DC93;
     font-weight:700;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .unreleased .since::before{
+    content:"";width:5px;height:5px;border-radius:50%;
+    background:#F5DC93;box-shadow:0 0 6px #F5DC93;
   }
   .get{
     position:relative;
@@ -263,10 +270,10 @@
     -webkit-tap-highlight-color:transparent;
   }
   .unreleased .get{
-    border-color:rgba(223,188,109,.78);
-    background:linear-gradient(180deg,#1E1910 0%,#0E0C08 100%);
-    color:#F3D78B;
-    box-shadow:0 1px 0 rgba(243,215,139,.22) inset, 0 0 14px -2px rgba(223,188,109,.45);
+    border-color:rgba(243,215,139,.92);
+    background:linear-gradient(180deg,#282012 0%,#120E08 100%);
+    color:#F7E09B;
+    box-shadow:0 1px 0 rgba(247,224,155,.32) inset, 0 0 18px -1px rgba(243,215,139,.58);
   }
   .get svg{width:11px;height:11px;}
   .link-card:active .get{transform:translateY(1px);}
