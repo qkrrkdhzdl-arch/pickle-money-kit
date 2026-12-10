@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FAFAFB">
+<meta name="theme-color" content="#131417">
 <title>피클 부업일기 · 얼리 액세스 라운지</title>
 <meta name="description" content="새 프롬프트와 패치는 REDDIT, DEVPOST, THREADS보다 카톡방에 먼저 올라옵니다.">
 <meta property="og:type" content="website">
@@ -17,26 +17,26 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{
-    --bg:#FAFAFB;
-    --surface:#FFFFFF;
-    --line:rgba(24,24,27,.07);
-    --line-strong:rgba(24,24,27,.14);
-    --ink:#18181B;
-    --ink-2:#52525B;
-    --ink-3:#8A8A93;
-    --emerald:#047857;
-    --emerald-soft:#ECFDF5;
-    --emerald-line:#D1FAE5;
-    --blue:#1D4ED8;
-    --blue-soft:#EFF6FF;
-    --coral:#C2410C;
-    --coral-soft:#FFF4EC;
+    --bg:#131417;
+    --surface:#1C1D22;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.15);
+    --ink:#F4F4F5;
+    --ink-2:#B4B4BC;
+    --ink-3:#8E8E98;
+    --emerald:#F5D27A;
+    --emerald-soft:rgba(245,210,122,.11);
+    --emerald-line:rgba(245,210,122,.36);
+    --blue:#F5D27A;
+    --blue-soft:rgba(245,210,122,.11);
+    --coral:#F5D27A;
+    --coral-soft:rgba(245,210,122,.11);
     --charcoal:#18181B;
     --kakao:#FEE500;
     --gold:#F5D27A;
     --radius:18px;
-    --shadow:0 1px 2px rgba(24,24,27,.04), 0 10px 26px -18px rgba(24,24,27,.22);
-    --shadow-hover:0 1px 2px rgba(24,24,27,.05), 0 16px 34px -18px rgba(24,24,27,.28);
+    --shadow:0 2px 6px rgba(0,0,0,.28), 0 12px 28px -18px rgba(0,0,0,.65);
+    --shadow-hover:0 4px 10px rgba(0,0,0,.35), 0 16px 34px -18px rgba(0,0,0,.75);
   }
   *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
   html,body{margin:0;padding:0;}
@@ -99,8 +99,8 @@
   .profile{display:flex;align-items:center;gap:13px;min-height:50px;}
   .avatar{
     width:50px;height:50px;border-radius:50%;flex:0 0 auto;
-    object-fit:cover;background:#EFF6FF;
-    box-shadow:0 0 0 1px rgba(24,24,27,.06), 0 2px 8px -2px rgba(24,24,27,.16);
+    object-fit:cover;background:#1C1D22;
+    box-shadow:0 0 0 1.5px rgba(245,210,122,.28), 0 4px 12px -2px rgba(0,0,0,.45);
   }
   .who{min-width:0;}
   .who .name{font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--ink);}
@@ -175,10 +175,10 @@
     flex:0 0 auto;
   }
   .ico svg{width:20px;height:20px;}
-  .ico.emerald{background:var(--emerald-soft);color:var(--emerald);}
-  .ico.blue{background:var(--blue-soft);color:var(--blue);}
-  .ico.coral{background:var(--coral-soft);color:var(--coral);}
-  .ico.neutral{background:#F4F4F5;color:var(--ink-2);}
+  .ico.emerald{background:rgba(245,210,122,.10);border:1px solid rgba(245,210,122,.24);color:var(--gold);}
+  .ico.blue{background:rgba(245,210,122,.10);border:1px solid rgba(245,210,122,.24);color:var(--gold);}
+  .ico.coral{background:rgba(245,210,122,.10);border:1px solid rgba(245,210,122,.24);color:var(--gold);}
+  .ico.neutral{background:rgba(245,210,122,.10);border:1px solid rgba(245,210,122,.24);color:var(--gold);}
   .unreleased .ico{
     background:rgba(245,210,122,.12);
     border:1px solid rgba(245,210,122,.28);
@@ -209,9 +209,9 @@
   .since{
     display:inline-block;
     padding:2px 6px 3px;
-    border:1px solid var(--line);
+    border:1px solid rgba(255,255,255,.12);
     border-radius:999px;
-    background:#FAFAFB;
+    background:rgba(255,255,255,.04);
     font-size:10px;font-weight:600;line-height:1.15;letter-spacing:-.01em;
     color:var(--ink-2);
     white-space:nowrap;
@@ -228,13 +228,13 @@
     flex:0 0 auto;
     display:inline-flex;align-items:center;gap:3px;
     padding:8px 11px;
-    border:1px solid var(--emerald-line);
+    border:1px solid rgba(245,210,122,.42);
     border-radius:999px;
-    background:linear-gradient(180deg,#FFFFFF 0%,#F1FAF5 100%);
-    color:var(--emerald);
+    background:linear-gradient(180deg, rgba(245,210,122,.18) 0%, rgba(245,210,122,.07) 100%);
+    color:var(--gold);
     font-size:11px;font-weight:800;letter-spacing:-.01em;
     white-space:nowrap;
-    box-shadow:0 1px 0 rgba(255,255,255,.95) inset, 0 1px 1px rgba(4,120,87,.12), 0 3px 7px -3px rgba(4,120,87,.32);
+    box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 3px 10px -3px rgba(245,210,122,.28);
     transition:transform .12s ease, box-shadow .16s ease, background .16s ease, color .16s ease, border-color .16s ease;
     -webkit-tap-highlight-color:transparent;
   }
@@ -273,21 +273,21 @@
     flex:0 0 auto;
     display:inline-flex;align-items:center;gap:5px;
     padding:8px 13px;
-    border:1px solid var(--emerald-line);
+    border:1px solid rgba(245,210,122,.42);
     border-radius:999px;
-    background:linear-gradient(180deg,#FFFFFF 0%,#F1FAF5 100%);
-    color:var(--emerald);
+    background:linear-gradient(180deg, rgba(245,210,122,.18) 0%, rgba(245,210,122,.07) 100%);
+    color:var(--gold);
     font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.01em;
     white-space:nowrap;
-    box-shadow:0 1px 0 rgba(255,255,255,.95) inset, 0 1px 1px rgba(4,120,87,.12), 0 3px 7px -3px rgba(4,120,87,.32);
+    box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 3px 10px -3px rgba(245,210,122,.28);
     transition:transform .12s ease, box-shadow .16s ease, background .16s ease, color .16s ease, border-color .16s ease;
     -webkit-tap-highlight-color:transparent;
   }
   .btn-copy-code:active{transform:translateY(1px);}
   .btn-copy-code.copied{
-    border-color:var(--emerald);
-    background:var(--emerald);
-    color:#fff;
+    border-color:var(--gold);
+    background:var(--gold);
+    color:#18181B;
   }
 
   /* 2번: 개발진 용돈 쿠팡 파트너스 카드 */
