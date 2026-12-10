@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAFAFB">
-<title>피클 부업일기 · 카톡방 멤버 전용 선공급 보드</title>
+<title>피클 부업일기 · PREMIUM TALK USER 전용 선공급 보드</title>
 <meta name="description" content="새 프롬프트와 패치는 REDDIT, DEVPOST, THREADS보다 카톡방에 먼저 올라옵니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="피클 부업일기">
 <meta property="og:title" content="먼저 받아 쓰는 프롬프트 내역">
-<meta property="og:description" content="카톡방 멤버 전용 · 스레드 미공개 선공급 보드">
+<meta property="og:description" content="PREMIUM TALK USER 전용 선공급 보드">
 <meta property="og:image" content="../assets/profile.png">
 <link rel="icon" href="../assets/profile-256.png">
 <link rel="apple-touch-icon" href="../assets/profile-256.png">
@@ -31,6 +31,9 @@
     --blue-soft:#EFF6FF;
     --coral:#C2410C;
     --coral-soft:#FFF4EC;
+    --charcoal:#18181B;
+    --kakao:#FEE500;
+    --gold:#F5D27A;
     --radius:18px;
     --shadow:0 1px 2px rgba(24,24,27,.04), 0 10px 26px -18px rgba(24,24,27,.22);
     --shadow-hover:0 1px 2px rgba(24,24,27,.05), 0 16px 34px -18px rgba(24,24,27,.28);
@@ -55,6 +58,43 @@
     align-items:flex-start;
   }
   .page{width:100%;max-width:420px;}
+
+  /* 상단 카카오톡 PREMIUM 배너 */
+  .vip-banner{
+    margin-bottom:16px;
+    display:flex;align-items:center;gap:10px;
+    padding:10px 13px;
+    border-radius:15px;
+    background:linear-gradient(135deg,#1D1D21 0%,#141417 100%);
+    border:1px solid rgba(245,210,122,.22);
+    box-shadow:0 2px 4px rgba(24,24,27,.12), 0 12px 24px -16px rgba(24,24,27,.72);
+    color:#fff;
+  }
+  .vip-banner .k{
+    flex:0 0 auto;width:30px;height:30px;border-radius:9px;
+    background:var(--kakao);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .vip-banner .k svg{width:17px;height:17px;display:block;}
+  .vip-banner .btx{
+    flex:1 1 auto;min-width:0;
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  }
+  .vip-banner .tag{
+    flex:0 0 auto;
+    display:inline-flex;align-items:center;
+    padding:2.5px 6px 3px;
+    border-radius:5px;
+    background:rgba(245,210,122,.10);
+    border:1px solid rgba(245,210,122,.34);
+    color:var(--gold);
+    font-size:9px;font-weight:800;letter-spacing:.08em;line-height:1;
+    text-transform:uppercase;
+  }
+  .vip-banner .label{
+    font-size:12.8px;font-weight:700;letter-spacing:-.02em;color:#fff;
+    white-space:nowrap;
+  }
 
   .profile{display:flex;align-items:center;gap:13px;min-height:50px;}
   .avatar{
@@ -82,25 +122,15 @@
     letter-spacing:-.01em;color:var(--ink-2);
     word-break:keep-all;
   }
-  .badge{
-    display:inline-flex;align-items:center;gap:5px;
-    margin:0 0 14px;
-    padding:4px 9px 4px 8px;
-    border-radius:999px;
-    background:#FFFFFF;
-    border:1px solid var(--line-strong);
-    font-size:11px;font-weight:600;letter-spacing:-.005em;
-    color:var(--ink-2);
-    white-space:nowrap;
-  }
 
-  .links{margin-top:16px;display:flex;flex-direction:column;gap:9px;}
+  .links{margin-top:16px;display:flex;flex-direction:column;gap:10px;}
   .link-card{
+    position:relative;
     display:grid;
     grid-template-columns:40px minmax(0,1fr) auto;
     align-items:center;
     gap:13px;
-    padding:13px 15px;
+    padding:14px 15px;
     background:var(--surface);
     border:1px solid var(--line);
     border-radius:var(--radius);
@@ -109,14 +139,37 @@
     color:inherit;
     transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
     will-change:transform;
+    overflow:hidden;
   }
   .link-card:active{transform:scale(.988);box-shadow:0 1px 2px rgba(24,24,27,.05);}
   .link-card:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
-  .link-card.featured{
-    border:1.5px solid rgba(29,78,216,.35);
-    box-shadow:0 2px 6px rgba(29,78,216,.06), 0 14px 28px -18px rgba(29,78,216,.28);
+
+  /* 스레드 미공개: 카카오톡 PREMIUM 다크+골드 테마 + 쉬머 애니메이션 */
+  .link-card.unreleased{
+    background:linear-gradient(145deg,#1F1F24 0%,#141418 100%);
+    border:1.5px solid rgba(245,210,122,.46);
+    box-shadow:0 2px 8px rgba(24,24,27,.18), 0 14px 28px -16px rgba(24,24,27,.65), 0 0 18px -6px rgba(245,210,122,.22);
+    color:#fff;
+    animation:goldPulse 3.2s ease-in-out infinite;
   }
-  .ic, .ico{
+  .link-card.unreleased::after{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(110deg, transparent 28%, rgba(245,210,122,.11) 48%, rgba(255,255,255,.06) 52%, transparent 72%);
+    transform:translateX(-120%);
+    animation:goldSweep 3.8s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes goldSweep{
+    0%,35%{transform:translateX(-120%);}
+    70%,100%{transform:translateX(120%);}
+  }
+  @keyframes goldPulse{
+    0%,100%{border-color:rgba(245,210,122,.42);box-shadow:0 2px 8px rgba(24,24,27,.18), 0 14px 28px -16px rgba(24,24,27,.65), 0 0 14px -6px rgba(245,210,122,.18);}
+    50%{border-color:rgba(245,210,122,.78);box-shadow:0 2px 10px rgba(24,24,27,.22), 0 16px 30px -16px rgba(24,24,27,.75), 0 0 22px -4px rgba(245,210,122,.34);}
+  }
+
+  .ico{
     width:40px;height:40px;border-radius:12px;
     display:flex;align-items:center;justify-content:center;
     flex:0 0 auto;
@@ -125,21 +178,30 @@
   .ico.emerald{background:var(--emerald-soft);color:var(--emerald);}
   .ico.blue{background:var(--blue-soft);color:var(--blue);}
   .ico.coral{background:var(--coral-soft);color:var(--coral);}
+  .unreleased .ico{
+    background:rgba(245,210,122,.12);
+    border:1px solid rgba(245,210,122,.28);
+    color:var(--gold);
+  }
 
-  .link-card .tx{min-width:0;}
+  .link-card .tx{min-width:0;position:relative;z-index:1;}
   .link-card .tx b{
     display:block;
     font-size:14.5px;font-weight:700;letter-spacing:-.025em;line-height:1.3;
     color:var(--ink);
     word-break:keep-all;
   }
+  .unreleased .tx b{color:#FFFFFF;}
   .link-card .tx small{
     display:block;margin-top:3px;
     font-size:11.8px;font-weight:500;line-height:1.45;letter-spacing:-.005em;
     color:var(--ink-3);
     word-break:keep-all;
   }
+  .unreleased .tx small{color:rgba(255,255,255,.64);}
+
   .side{
+    position:relative;z-index:1;
     flex:0 0 auto;
     display:flex;flex-direction:column;align-items:flex-end;gap:6px;
   }
@@ -154,10 +216,11 @@
     white-space:nowrap;
     font-variant-numeric:tabular-nums;
   }
-  .since.new{
-    border-color:rgba(29,78,216,.22);
-    background:var(--blue-soft);
-    color:var(--blue);
+  .unreleased .since{
+    border-color:rgba(245,210,122,.36);
+    background:rgba(245,210,122,.12);
+    color:var(--gold);
+    font-weight:700;
   }
   .get{
     position:relative;
@@ -175,15 +238,17 @@
     transition:transform .12s ease, box-shadow .16s ease, background .16s ease, color .16s ease, border-color .16s ease;
     -webkit-tap-highlight-color:transparent;
   }
+  .unreleased .get{
+    border-color:rgba(245,210,122,.55);
+    background:linear-gradient(180deg,#FCE8A6 0%,#F5D27A 100%);
+    color:#18181B;
+    box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 4px 12px -3px rgba(245,210,122,.45);
+  }
   .get svg{width:11px;height:11px;}
-  .link-card:active .get{transform:translateY(1px);box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 1px 2px rgba(4,120,87,.16);}
-  @media (hover:hover){
-    .link-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:var(--line-strong);}
-    .link-card:hover .get{
-      background:linear-gradient(180deg,var(--emerald) 0%,#046B4E 100%);
-      border-color:var(--emerald);color:#fff;
-      box-shadow:0 1px 0 rgba(255,255,255,.2) inset, 0 2px 3px rgba(4,120,87,.24), 0 6px 12px -5px rgba(4,120,87,.5);
-    }
+  .link-card:active .get{transform:translateY(1px);}
+
+  @media (prefers-reduced-motion:reduce){
+    .link-card.unreleased, .link-card.unreleased::after{animation:none;}
   }
 
   .toast{
@@ -201,7 +266,15 @@
 </head>
 <body>
 <main class="page">
-  <div class="badge">카톡방 멤버 전용 · 스레드 미공개 선공급 보드</div>
+  <div class="vip-banner">
+    <span class="k" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="#18181B"><path d="M12 4C6.9 4 3 7.1 3 10.9c0 2.4 1.6 4.6 4 5.8-.2.8-.7 2.8-.8 3.2-.1.5.2.5.4.4.2-.1 2.7-1.8 3.8-2.6.5.1 1.1.1 1.6.1 5.1 0 9-3.1 9-6.9S17.1 4 12 4z"/></svg>
+    </span>
+    <span class="btx">
+      <span class="tag">PREMIUM</span>
+      <span class="label">TALK USER 전용 선공급 보드</span>
+    </span>
+  </div>
 
   <header class="profile">
     <img class="avatar" src="../assets/profile-256.png" alt="피클 부업일기">
@@ -218,11 +291,11 @@
 
   <!-- 최신 선공개가 위로, 이전 내역은 아래로 -->
   <section class="links" aria-label="카톡방 선공개 목록">
-    <a class="link-card featured"
+    <a class="link-card unreleased"
        href="../files/threads-audit-prompt-guide.pdf"
        download="스레드_성장_자문보고서_뮤즈_프롬프트_V2.pdf"
        data-track="room_pdf_threads_v2">
-      <span class="ico blue" aria-hidden="true">
+      <span class="ico" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
       </span>
       <span class="tx">
@@ -230,7 +303,7 @@
         <small>무료 뮤즈(Muse)로 유료 3만 원 퀄리티 성장 보고서 생성 (8쪽)</small>
       </span>
       <span class="side">
-        <span class="since new">12-10 · 스레드 미공개</span>
+        <span class="since">12-10 선공개 · 스레드 미공개</span>
         <span class="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>받기</span>
       </span>
     </a>
