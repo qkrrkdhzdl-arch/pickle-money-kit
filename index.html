@@ -151,11 +151,11 @@
     align-items:center;
     gap:13px;
     padding:13px 15px;
-    background:linear-gradient(145deg,#FFFFFF 0%,#F8FAFC 100%);
-    border:1.5px solid rgba(148,163,184,.48);
+    background:linear-gradient(155deg,#FFFFFF 0%,#F1F5F9 100%);
+    border:1.8px solid rgba(100,116,139,.55);
     border-radius:var(--radius);
-    box-shadow:0 2px 6px rgba(15,23,42,.05), 0 10px 24px -16px rgba(15,23,42,.18);
-    animation:silverPulseLight 3.4s ease-in-out infinite;
+    box-shadow:0 2px 8px rgba(15,23,42,.06), 0 10px 24px -14px rgba(71,85,105,.26), inset 0 1px 0 rgba(255,255,255,.95);
+    animation:silverPulseLight 3s ease-in-out infinite;
     text-decoration:none;
     color:inherit;
     transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
@@ -164,18 +164,18 @@
   .link-card::after{
     content:"";
     position:absolute;inset:-40% -60%;
-    background:linear-gradient(108deg,transparent 0%,rgba(148,163,184,.04) 38%,rgba(255,255,255,.55) 50%,rgba(148,163,184,.04) 62%,transparent 100%);
+    background:linear-gradient(108deg,transparent 0%,rgba(148,163,184,.08) 36%,rgba(203,213,225,.42) 50%,rgba(148,163,184,.08) 64%,transparent 100%);
     transform:translateX(-75%);
-    animation:silverSweep 4.2s ease-in-out infinite;
+    animation:silverSweep 3.4s ease-in-out infinite;
     pointer-events:none;
   }
   @keyframes silverSweep{
-    0%,30%{transform:translateX(-75%);}
-    68%,100%{transform:translateX(85%);}
+    0%,22%{transform:translateX(-75%);}
+    64%,100%{transform:translateX(85%);}
   }
   @keyframes silverPulseLight{
-    0%,100%{border-color:rgba(148,163,184,.40);box-shadow:0 2px 6px rgba(15,23,42,.05), 0 10px 24px -16px rgba(15,23,42,.16);}
-    50%{border-color:rgba(100,116,139,.68);box-shadow:0 3px 10px rgba(15,23,42,.07), 0 12px 26px -14px rgba(100,116,139,.28);}
+    0%,100%{border-color:rgba(148,163,184,.58);box-shadow:0 2px 8px rgba(15,23,42,.06), 0 10px 24px -14px rgba(100,116,139,.24), 0 0 12px -4px rgba(148,163,184,.28);}
+    50%{border-color:rgba(71,85,105,.88);box-shadow:0 4px 14px rgba(15,23,42,.10), 0 12px 28px -12px rgba(71,85,105,.38), 0 0 20px -2px rgba(148,163,184,.52);}
   }
   .link-card:active{transform:scale(.988);box-shadow:0 1px 2px rgba(15,23,42,.08);}
   .link-card:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
@@ -223,33 +223,42 @@
     position:relative;
     flex:0 0 auto;
     display:inline-flex;align-items:center;gap:3px;
-    padding:8px 11px;
-    border:1px solid #CBD5E1;
+    padding:8px 12px;
+    border:1px solid #475569;
     border-radius:999px;
-    background:linear-gradient(180deg,#FFFFFF 0%,#F1F5F9 100%);
-    color:#0F172A;
-    font-size:11px;font-weight:800;letter-spacing:-.01em;
+    background:linear-gradient(180deg,#334155 0%,#0F172A 100%);
+    color:#FFFFFF;
+    font-size:11.2px;font-weight:800;letter-spacing:-.01em;
     white-space:nowrap;
-    box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 2px 6px -2px rgba(100,116,139,.28);
+    box-shadow:0 1px 0 rgba(255,255,255,.22) inset, 0 3px 10px -2px rgba(15,23,42,.38);
     transition:transform .12s ease, box-shadow .16s ease, background .16s ease, color .16s ease, border-color .16s ease;
     -webkit-tap-highlight-color:transparent;
   }
   .get svg{width:11px;height:11px;}
   .get.warm{
-    border-color:#CBD5E1;
-    background:linear-gradient(180deg,#FFFFFF 0%,#F1F5F9 100%);
-    color:#0F172A;
-    box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 2px 6px -2px rgba(100,116,139,.28);
+    border-color:#F87171;
+    background:linear-gradient(180deg,#EF4444 0%,#B91C1C 100%);
+    color:#FFFFFF;
+    box-shadow:0 1px 0 rgba(255,255,255,.28) inset, 0 3px 12px -1px rgba(220,38,38,.52);
+    animation:warmBtnPulse 2.4s ease-in-out infinite;
   }
-  .link-card:active .get{transform:translateY(1px);box-shadow:0 1px 2px rgba(15,23,42,.12);}
-  .link-card:active .get.warm{box-shadow:0 1px 2px rgba(15,23,42,.12);}
+  @keyframes warmBtnPulse{
+    0%,100%{box-shadow:0 1px 0 rgba(255,255,255,.28) inset, 0 3px 10px -1px rgba(220,38,38,.42);}
+    50%{box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 4px 16px 0 rgba(239,68,68,.72);}
+  }
+  .link-card:active .get{transform:translateY(1px);box-shadow:0 1px 2px rgba(15,23,42,.24);}
+  .link-card:active .get.warm{box-shadow:0 1px 2px rgba(185,28,28,.3);}
   @media (hover:hover){
     .link-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:var(--line-strong);}
-    .link-card:hover .get,
-    .link-card:hover .get.warm{
-      background:linear-gradient(180deg,#334155 0%,#0F172A 100%);
+    .link-card:hover .get{
+      background:linear-gradient(180deg,#1E293B 0%,#020617 100%);
       border-color:#0F172A;color:#FFFFFF;
-      box-shadow:0 1px 0 rgba(255,255,255,.18) inset, 0 4px 12px -3px rgba(15,23,42,.36);
+      box-shadow:0 1px 0 rgba(255,255,255,.22) inset, 0 4px 12px -2px rgba(15,23,42,.48);
+    }
+    .link-card:hover .get.warm{
+      background:linear-gradient(180deg,#DC2626 0%,#991B1B 100%);
+      border-color:#FCA5A5;color:#FFFFFF;
+      box-shadow:0 1px 0 rgba(255,255,255,.3) inset, 0 4px 16px 0 rgba(220,38,38,.65);
     }
   }
 
@@ -535,7 +544,7 @@
     <p class="sub">받아서 피클 채팅창에 올리면 끝나는 세팅 PDF 4종</p>
     <p class="badge">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></svg>
-      <span>2026-12-09 실전 노하우 확장판</span>
+      <span>2026-12-11 실전 노하우 확장판</span>
     </p>
   </section>
   </div>
