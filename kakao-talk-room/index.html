@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1210">
-<title>피클 부업일기 · 카톡방 단독 선공개</title>
-<meta name="description" content="스레드 본진보다 먼저 풀리는 카톡방 멤버 전용 선공개 프롬프트 보드.">
+<meta name="theme-color" content="#FAFAFB">
+<title>피클 부업일기 · 카톡방 멤버 전용 선공급 보드</title>
+<meta name="description" content="새 프롬프트와 패치는 REDDIT, DEVPOST, THREADS보다 카톡방에 먼저 올라옵니다.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="피클 부업일기 · 카톡방 선공개">
-<meta property="og:title" content="피클 부업일기 · 카톡방 멤버 전용 선공개">
-<meta property="og:description" content="스레드 프로필 링크보다 먼저 받는 실전 AI 세팅 프롬프트.">
+<meta property="og:site_name" content="피클 부업일기">
+<meta property="og:title" content="먼저 받아 쓰는 프롬프트 내역">
+<meta property="og:description" content="카톡방 멤버 전용 · 스레드 미공개 선공급 보드">
 <meta property="og:image" content="../assets/profile.png">
 <link rel="icon" href="../assets/profile-256.png">
 <link rel="apple-touch-icon" href="../assets/profile-256.png">
@@ -17,200 +17,136 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{
-    --bg:#0B1210;
-    --surface:#121C18;
-    --surface-2:#172520;
-    --line:rgba(255,255,255,.08);
-    --line-strong:rgba(52,211,153,.32);
-    --ink:#F4F7F5;
-    --ink-2:#B8C7BF;
-    --ink-3:#7A8F85;
-    --emerald:#34D399;
-    --emerald-deep:#059669;
-    --emerald-soft:rgba(52,211,153,.12);
-    --amber:#FBBF24;
-    --amber-soft:rgba(251,191,36,.12);
+    --bg:#FAFAFB;
+    --surface:#FFFFFF;
+    --line:rgba(24,24,27,.07);
+    --line-strong:rgba(24,24,27,.14);
+    --ink:#18181B;
+    --ink-2:#52525B;
+    --ink-3:#8A8A93;
+    --emerald:#047857;
+    --emerald-soft:#ECFDF5;
+    --emerald-line:#A7F3D0;
     --radius:18px;
+    --shadow:0 1px 2px rgba(24,24,27,.04), 0 10px 26px -18px rgba(24,24,27,.22);
+    --shadow-hover:0 1px 2px rgba(24,24,27,.05), 0 16px 34px -18px rgba(24,24,27,.28);
   }
   *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
   html,body{margin:0;padding:0;}
   body{
     min-height:100vh;
     min-height:100svh;
-    background:radial-gradient(circle at 80% 0%, rgba(16,185,129,.12), transparent 45%), var(--bg);
+    background:var(--bg);
     color:var(--ink);
-    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-    font-size:15px;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;
     line-height:1.5;
     letter-spacing:-.01em;
     -webkit-font-smoothing:antialiased;
-    padding:calc(18px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));
+    -moz-osx-font-smoothing:grayscale;
+    -webkit-tap-highlight-color:transparent;
+    padding:calc(20px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));
     display:flex;
     justify-content:center;
     align-items:flex-start;
   }
   .page{width:100%;max-width:420px;}
 
-  /* 상단 VIP 배지 */
-  .vip-bar{
-    display:inline-flex;align-items:center;gap:7px;
-    padding:6px 12px;border-radius:999px;
+  .vip-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 11px;border-radius:999px;
     background:var(--emerald-soft);
-    border:1px solid var(--line-strong);
+    border:1px solid var(--emerald-line);
     color:var(--emerald);
     font-size:11.5px;font-weight:700;letter-spacing:-.01em;
     margin-bottom:14px;
   }
   .vip-dot{
-    width:7px;height:7px;border-radius:50%;background:var(--emerald);
-    box-shadow:0 0 8px var(--emerald);
-    animation:pulse 1.8s ease-in-out infinite;
-  }
-  @keyframes pulse{
-    0%,100%{opacity:1;transform:scale(1);}
-    50%{opacity:.45;transform:scale(.82);}
+    width:6px;height:6px;border-radius:50%;background:var(--emerald);
   }
 
-  /* 프로필 */
-  .profile{display:flex;align-items:center;gap:12px;}
+  .profile{display:flex;align-items:center;gap:13px;min-height:50px;}
   .avatar{
-    width:46px;height:46px;border-radius:50%;flex:0 0 auto;
-    object-fit:cover;
-    border:1.5px solid var(--line-strong);
-    box-shadow:0 4px 14px rgba(0,0,0,.35);
+    width:50px;height:50px;border-radius:50%;flex:0 0 auto;
+    object-fit:cover;background:#EFF6FF;
+    box-shadow:0 0 0 1px rgba(24,24,27,.06), 0 2px 8px -2px rgba(24,24,27,.16);
   }
-  .who .name{font-size:15px;font-weight:700;color:var(--ink);line-height:1.25;}
-  .who .handle{font-size:12px;color:var(--ink-3);margin-top:2px;}
+  .who{min-width:0;}
+  .who .name{font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--ink);}
+  .who .handle{margin-top:2px;font-size:12.5px;font-weight:500;color:var(--ink-3);}
 
-  /* 히어로 */
-  .intro{margin-top:16px;}
+  .intro{margin-top:18px;}
   .intro h1{
     margin:0;
-    font-size:22px;line-height:1.35;font-weight:800;letter-spacing:-.03em;
+    font-size:clamp(22px,6vw,24px);
+    line-height:1.34;
+    letter-spacing:-.035em;
+    font-weight:800;
+    color:var(--ink);
     word-break:keep-all;
   }
-  .intro h1 em{font-style:normal;color:var(--emerald);}
   .intro p{
-    margin:8px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.55;word-break:keep-all;
+    margin:8px 0 0;
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--ink-2);
+    word-break:keep-all;
   }
 
-  /* 선행 공급 타임라인 박스 */
-  .lead-box{
-    margin-top:16px;
-    padding:14px 15px;
-    border-radius:16px;
-    background:linear-gradient(155deg, #162620 0%, #101A16 100%);
-    border:1px solid var(--line-strong);
-    box-shadow:0 10px 24px -16px rgba(0,0,0,.7);
-  }
-  .lead-top{
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
-    font-size:12px;font-weight:700;color:var(--emerald);
-  }
-  .lead-pill{
-    padding:3px 8px;border-radius:6px;
-    background:rgba(52,211,153,.16);color:#6EE7B7;font-size:11px;font-weight:700;
-  }
-  .timeline{
-    margin-top:11px;
-    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;
-  }
-  .t-step{
-    padding:9px 10px;border-radius:11px;
-    background:rgba(255,255,255,.04);border:1px solid var(--line);
-  }
-  .t-step.active{
-    background:rgba(52,211,153,.10);border-color:rgba(52,211,153,.35);
-  }
-  .t-step .t-tag{font-size:10.5px;font-weight:700;color:var(--ink-3);}
-  .t-step.active .t-tag{color:var(--emerald);}
-  .t-step .t-title{font-size:12.5px;font-weight:700;color:var(--ink);margin-top:2px;}
-  .t-arrow{font-size:12px;font-weight:800;color:var(--emerald);text-align:center;line-height:1.2;}
-  .t-arrow span{display:block;font-size:10px;font-weight:600;color:var(--ink-3);margin-top:2px;}
-
-  /* 섹션 제목 */
-  .sec-head{
-    margin:22px 0 10px;
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
-  }
-  .sec-head h2{margin:0;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;}
-  .sec-head .sec-sub{font-size:11.5px;font-weight:600;color:var(--ink-3);}
-
-  /* 카드 */
-  .stack{display:flex;flex-direction:column;gap:10px;}
+  .stack{margin-top:22px;display:flex;flex-direction:column;gap:11px;}
   .link-card{
     display:flex;align-items:center;gap:12px;
-    padding:14px 15px;
+    padding:15px 16px;
     border-radius:var(--radius);
     background:var(--surface);
     border:1px solid var(--line);
+    box-shadow:var(--shadow);
     text-decoration:none;color:inherit;
-    transition:transform .12s ease, border-color .15s ease, background .15s ease;
+    transition:transform .12s ease, box-shadow .15s ease, border-color .15s ease;
   }
   .link-card:active{transform:scale(.99);}
-  .link-card.exclusive{
-    background:linear-gradient(145deg, #162822 0%, #111B17 100%);
+  .link-card.latest{
     border:1.5px solid var(--emerald);
-    box-shadow:0 0 0 1px rgba(52,211,153,.14), 0 14px 30px -16px rgba(16,185,129,.45);
+    box-shadow:0 2px 6px rgba(4,120,87,.08), 0 14px 28px -18px rgba(4,120,87,.35);
   }
   .ic{
-    width:40px;height:40px;border-radius:12px;flex:0 0 auto;
+    width:42px;height:42px;border-radius:12px;flex:0 0 auto;
     display:flex;align-items:center;justify-content:center;
-    font-size:18px;background:var(--surface-2);border:1px solid var(--line);
+    font-size:19px;background:#F4F4F5;
   }
-  .exclusive .ic{background:var(--emerald-soft);border-color:var(--line-strong);}
+  .latest .ic{background:var(--emerald-soft);}
   .meta{flex:1;min-width:0;}
-  .badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px;}
-  .badge{
+  .tag-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px;}
+  .tag{
     display:inline-flex;align-items:center;
     padding:2px 7px;border-radius:6px;
     font-size:10.5px;font-weight:700;letter-spacing:-.01em;
-    background:rgba(255,255,255,.07);color:var(--ink-2);
+    background:#F4F4F5;color:var(--ink-2);
   }
-  .badge.vip{background:var(--emerald-soft);color:var(--emerald);border:1px solid rgba(52,211,153,.28);}
-  .badge.early{background:var(--amber-soft);color:var(--amber);}
-  .badge.synced{background:rgba(255,255,255,.06);color:var(--ink-3);}
-  .title{font-size:15px;font-weight:700;color:var(--ink);line-height:1.3;word-break:keep-all;}
-  .desc{font-size:12px;color:var(--ink-3);margin-top:3px;line-height:1.4;word-break:keep-all;}
-
+  .tag.live{background:var(--emerald-soft);color:var(--emerald);}
+  .title{
+    font-size:15px;font-weight:700;color:var(--ink);
+    line-height:1.3;letter-spacing:-.02em;word-break:keep-all;
+  }
+  .desc{
+    margin-top:3px;font-size:12px;color:var(--ink-3);
+    line-height:1.4;word-break:keep-all;
+  }
   .get{
     flex:0 0 auto;
     display:inline-flex;align-items:center;gap:4px;
     padding:8px 11px;border-radius:10px;
-    background:var(--surface-2);border:1px solid var(--line);
-    color:var(--ink);font-size:12px;font-weight:700;
-    white-space:nowrap;
+    background:#F4F4F5;color:var(--ink);
+    font-size:12px;font-weight:700;white-space:nowrap;
   }
-  .exclusive .get{
-    background:var(--emerald);border-color:var(--emerald);color:#062318;
-  }
-
-  /* 사용법 팁 */
-  .note-box{
-    margin-top:18px;padding:13px 15px;border-radius:14px;
-    background:rgba(255,255,255,.03);border:1px solid var(--line);
-    font-size:12px;color:var(--ink-3);line-height:1.55;word-break:keep-all;
-  }
-  .note-box b{color:var(--ink-2);}
-
-  /* 하단 링크 */
-  .foot-links{
-    margin-top:16px;display:flex;gap:8px;
-  }
-  .foot-btn{
-    flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-    padding:11px 12px;border-radius:12px;
-    background:var(--surface);border:1px solid var(--line);
-    color:var(--ink-2);font-size:12.5px;font-weight:700;text-decoration:none;
-  }
-  .foot-btn:active{opacity:.8;}
+  .latest .get{background:var(--emerald);color:#FFFFFF;}
 
   .toast{
     position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));
     transform:translate(-50%, 16px);
     max-width:min(380px, calc(100vw - 32px));
     padding:10px 14px;border-radius:12px;
-    background:#1F2937;color:#F9FAFB;border:1px solid rgba(255,255,255,.12);
+    background:#18181B;color:#FAFAFB;
     font-size:12.5px;font-weight:600;line-height:1.4;text-align:center;
     opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;
     z-index:999;
@@ -220,7 +156,7 @@
 </head>
 <body>
 <main class="page">
-  <div class="vip-bar">
+  <div class="vip-pill">
     <span class="vip-dot" aria-hidden="true"></span>
     카톡방 멤버 전용 · 스레드 미공개 선공급 보드
   </div>
@@ -228,121 +164,48 @@
   <header class="profile">
     <img class="avatar" src="../assets/profile-256.png" alt="피클 부업일기">
     <div class="who">
-      <div class="name">피클 부업일기 · 톡방 선공개</div>
-      <div class="handle">@pickle.money.diary · 전용 아카이브</div>
+      <div class="name">피클 부업일기</div>
+      <div class="handle">@pickle.money.diary</div>
     </div>
   </header>
 
   <section class="intro">
-    <h1>스레드 본진보다<br><em>먼저 받아 쓰는</em> 실전 키트</h1>
-    <p>새 프롬프트와 패치는 카톡방에 가장 먼저 올라옵니다. 스레드 일반 공개 전에 여기서 먼저 챙겨가세요.</p>
-
-    <div class="lead-box">
-      <div class="lead-top">
-        <span>⚡ 현재 선행 공급 현황</span>
-        <span class="lead-pill">스레드 미공개 1건 선배치</span>
-      </div>
-      <div class="timeline">
-        <div class="t-step active">
-          <div class="t-tag">STEP 1 · 지금 여기</div>
-          <div class="t-title">카톡방 선공개</div>
-        </div>
-        <div class="t-arrow">
-          →
-          <span>24~48h+ 먼저</span>
-        </div>
-        <div class="t-step">
-          <div class="t-tag">STEP 2 · 추후</div>
-          <div class="t-title">스레드 프로필 공개</div>
-        </div>
-      </div>
-    </div>
+    <h1>먼저 받아 쓰는 프롬프트 내역</h1>
+    <p>새 프롬프트와 패치는 REDDIT, DEVPOST, THREADS보다 카톡방에 먼저 올라옵니다.</p>
   </section>
 
-  <div class="sec-head">
-    <h2>🔥 지금 카톡방에만 먼저 풀린 파일</h2>
-    <span class="sec-sub">스레드 미배포</span>
-  </div>
-
-  <div class="stack">
-    <a class="link-card exclusive"
+  <!-- 최신 선공개가 위로, 이전 내역은 아래로 -->
+  <section class="stack" aria-label="카톡방 선공개 목록">
+    <a class="link-card latest"
        href="../files/threads-audit-prompt-guide.pdf"
        download="스레드_성장_자문보고서_뮤즈_프롬프트_V2.pdf"
        data-track="room_pdf_threads_v2">
       <div class="ic">📈</div>
       <div class="meta">
-        <div class="badges">
-          <span class="badge vip">톡방 단독 선공개</span>
-          <span class="badge early">12.10 · V2.0</span>
+        <div class="tag-row">
+          <span class="tag live">12.10 선공개 · 스레드 미공개</span>
         </div>
-        <div class="title">Threads 계정 정밀 자문 프롬프트</div>
-        <div class="desc">무료 뮤즈(Muse)에 넣으면 유료 3만 원 퀄리티 성장 보고서를 바로 뽑아주는 8쪽 PDF</div>
+        <div class="title">Threads 계정 정밀 자문 프롬프트 V2.0</div>
+        <div class="desc">무료 뮤즈(Muse)로 3만 원 퀄리티 성장 보고서 생성 (8쪽)</div>
       </div>
       <span class="get">↓ 받기</span>
     </a>
-  </div>
 
-  <div class="sec-head">
-    <h2>📦 전체 세팅 키트 (톡방 선공개 → 스레드 반영 완료)</h2>
-    <span class="sec-sub">누적 3종</span>
-  </div>
-
-  <div class="stack">
     <a class="link-card"
        href="../files/contest-dashboard-pickle-guide.pdf"
        download="공모전_이벤트_현황판_V2_피클_세팅프롬프트.pdf"
        data-track="room_pdf_contest_v2">
       <div class="ic">🏆</div>
       <div class="meta">
-        <div class="badges">
-          <span class="badge synced">12.9 V2 패치 반영</span>
+        <div class="tag-row">
+          <span class="tag">12.9 카톡방 선공개 → 스레드 반영</span>
         </div>
-        <div class="title">공모전·이벤트 현황판 세팅</div>
+        <div class="title">공모전·이벤트 현황판 V2</div>
         <div class="desc">기댓값 자동 탐색·신청 추천·중복 차단 (10쪽)</div>
       </div>
       <span class="get">↓ 받기</span>
     </a>
-
-    <a class="link-card"
-       href="../files/contest-activity-strategy-pickle-guide.pdf"
-       download="공모전_대외활동_합격공략_피클_세팅프롬프트.pdf"
-       data-track="room_pdf_strategy">
-      <div class="ic">🎯</div>
-      <div class="meta">
-        <div class="badges">
-          <span class="badge synced">스레드 공개됨</span>
-        </div>
-        <div class="title">공모전·대외활동·해커톤 합격 공략</div>
-        <div class="desc">채점표 역산·3라운드 모의심사·현황판 연동 (8쪽)</div>
-      </div>
-      <span class="get">↓ 받기</span>
-    </a>
-
-    <a class="link-card"
-       href="../files/ssalmeok-dashboard-pickle-guide.pdf"
-       download="쌀먹대시보드_피클_세팅프롬프트.pdf"
-       data-track="room_pdf_ssalmeok">
-      <div class="ic">🪙</div>
-      <div class="meta">
-        <div class="badges">
-          <span class="badge synced">스레드 공개됨</span>
-        </div>
-        <div class="title">설문 패널·쌀먹 대시보드 세팅</div>
-        <div class="desc">9곳 패널 순회·추천코드·일일 수익 집계 (8쪽)</div>
-      </div>
-      <span class="get">↓ 받기</span>
-    </a>
-  </div>
-
-  <div class="note-box">
-    <b>💡 사용 방법</b><br>
-    원하는 PDF를 받아서 <b>피클</b> 또는 <b>뮤즈(Threads 파일은 뮤즈 전용)</b> 채팅창에 올리고 실행해 달라고 하면 내 환경에 맞게 바로 세팅됩니다.
-  </div>
-
-  <div class="foot-links">
-    <a class="foot-btn" href="../">🌐 스레드 공개 페이지 보기</a>
-    <a class="foot-btn" href="https://www.threads.com/@pickle.money.diary" target="_blank" rel="noopener">🧵 스레드 본진</a>
-  </div>
+  </section>
 </main>
 
 <script>
