@@ -52,7 +52,7 @@
     -webkit-font-smoothing:antialiased;
     -moz-osx-font-smoothing:grayscale;
     -webkit-tap-highlight-color:transparent;
-    padding:calc(18px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+    padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));
     display:flex;
     justify-content:center;
     align-items:flex-start;
@@ -178,6 +178,7 @@
   .ico.emerald{background:var(--emerald-soft);color:var(--emerald);}
   .ico.blue{background:var(--blue-soft);color:var(--blue);}
   .ico.coral{background:var(--coral-soft);color:var(--coral);}
+  .ico.neutral{background:#F4F4F5;color:var(--ink-2);}
   .unreleased .ico{
     background:rgba(245,210,122,.12);
     border:1px solid rgba(245,210,122,.28);
@@ -245,6 +246,70 @@
   }
   .get svg{width:11px;height:11px;}
   .link-card:active .get{transform:translateY(1px);}
+
+  /* 1번: 메타 뮤즈 초대 카드 */
+  .muse-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .muse-top{
+    display:grid;
+    grid-template-columns:40px minmax(0,1fr);
+    align-items:center;
+    gap:13px;
+    padding:14px 15px;
+  }
+  .muse-top .tx b{
+    display:block;font-size:14.5px;font-weight:700;letter-spacing:-.025em;line-height:1.3;color:var(--ink);
+  }
+  .muse-top .tx small{
+    display:block;margin-top:3px;font-size:11.8px;font-weight:500;line-height:1.45;color:var(--ink-3);
+  }
+  .muse-bottom{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:11px 15px;
+    background:#FAFAFB;
+    border-top:1px dashed var(--line-strong);
+  }
+  .muse-bottom .lbl{
+    font-size:12px;font-weight:600;color:var(--ink-2);
+  }
+  .code-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:4px 5px 4px 12px;
+    border-radius:10px;
+    background:#FFFFFF;
+    border:1px solid var(--line-strong);
+  }
+  .code-val{
+    font-size:13.5px;font-weight:800;letter-spacing:.08em;color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .btn-copy-code{
+    appearance:none;border:0;cursor:pointer;
+    padding:6px 11px;border-radius:8px;
+    background:var(--ink);color:#fff;
+    font-family:inherit;font-size:11.5px;font-weight:700;
+    transition:opacity .15s ease, transform .1s ease;
+  }
+  .btn-copy-code:active{transform:scale(.96);}
+  .btn-copy-code.copied{background:var(--emerald);}
+
+  /* 2번: 개발진 용돈 쿠팡 파트너스 카드 */
+  .tip-arrow{
+    font-size:15px;font-weight:700;color:var(--ink-3);
+    padding-right:2px;
+  }
+
+  .foot{
+    margin:18px 0 0;
+    font-size:10.5px;line-height:1.55;letter-spacing:-.005em;
+    color:var(--ink-3);text-align:center;
+    word-break:keep-all;
+  }
 
   @media (prefers-reduced-motion:reduce){
     .link-card.unreleased, .link-card.unreleased::after{animation:none;}
@@ -323,7 +388,45 @@
         <span class="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>받기</span>
       </span>
     </a>
+
+    <!-- 1번: 메타 뮤즈 초대 카드 -->
+    <div class="muse-card">
+      <div class="muse-top">
+        <span class="ico neutral" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </span>
+        <span class="tx">
+          <b>메타 뮤즈(Muse)도 같이 써보기</b>
+          <small>아래 초대 코드를 복사해서 입력하면 바로 쓸 수 있어요</small>
+        </span>
+      </div>
+      <div class="muse-bottom">
+        <span class="lbl">초대 코드</span>
+        <span class="code-pill">
+          <span class="code-val">CHFY03</span>
+          <button type="button" class="btn-copy-code" id="copyMuseCode" data-code="CHFY03">복사</button>
+        </span>
+      </div>
+    </div>
+
+    <!-- 2번: 피클 부업일기 개발진 용돈 (쿠팡 파트너스) -->
+    <a class="link-card"
+       href="https://link.coupang.com/a/jlw3PuvFrU"
+       target="_blank"
+       rel="noopener"
+       data-track="room_coupang_tip">
+      <span class="ico emerald" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      </span>
+      <span class="tx">
+        <b>피클 부업일기 개발진 용돈</b>
+        <small>누르시면 무료로 일하는 개발진들이 쿠팡에서 용돈을 받습니다</small>
+      </span>
+      <span class="tip-arrow" aria-hidden="true">→</span>
+    </a>
   </section>
+
+  <p class="foot">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 </main>
 
 <script>
@@ -346,10 +449,54 @@
 })();
 </script>
 <script>
+/* 초대 코드 복사 */
+(function () {
+  var btn = document.getElementById('copyMuseCode');
+  if (!btn) return;
+  var toastEl = null, tTimer = null;
+  function showToast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      toastEl.setAttribute('role', 'status');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2000);
+  }
+  function legacyCopy(txt) {
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-9999px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  btn.addEventListener('click', function () {
+    var code = btn.getAttribute('data-code') || 'CHFY03';
+    var done = function () {
+      btn.textContent = '복사됨';
+      btn.classList.add('copied');
+      showToast('초대 코드 ' + code + ' 복사됐어요');
+      setTimeout(function () { btn.textContent = '복사'; btn.classList.remove('copied'); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done).catch(function () { legacyCopy(code); done(); });
+    } else {
+      legacyCopy(code); done();
+    }
+  });
+})();
+</script>
+<script>
 /* iOS 인앱 브라우저 PDF 저장 호환 */
 (function () {
   var TIP = '저장이 안 되면 우측 상단 ··· → Safari/브라우저에서 열기를 눌러주세요';
-  var cards = Array.prototype.slice.call(document.querySelectorAll('a.link-card[data-track]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('a.link-card[data-track^="room_pdf_"]'));
   if (!cards.length) return;
 
   var tipEl = null, tipTimer = null;
