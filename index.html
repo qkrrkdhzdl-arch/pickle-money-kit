@@ -690,13 +690,33 @@
   var API = 'https://abacus.jasoncameron.dev';
   var SESSION_FLAG = 'pmk_visit_counted';
 
-  function hit(key) {
+  function todayYmd() {
     try {
-      fetch(API + '/hit/' + NS + '/' + key + '?_=' + Date.now(), {
+      var parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      var m = {};
+      parts.forEach(function (p) { m[p.type] = p.value; });
+      return (m.year || '') + (m.month || '') + (m.day || '');
+    } catch (e) {
+      var d = new Date(Date.now() + 9 * 3600 * 1000);
+      return d.toISOString().slice(0, 10).replace(/-/g, '');
+    }
+  }
+
+  function ping(k) {
+    try {
+      fetch(API + '/hit/' + NS + '/' + k + '?_=' + Date.now(), {
         method: 'GET', mode: 'cors', cache: 'no-store',
         keepalive: true, credentials: 'omit'
       }).catch(function () {});
     } catch (e) { /* 카운터 실패는 페이지 동작에 영향 없음 */ }
+  }
+
+  function hit(key) {
+    ping(key);
+    var ymd = todayYmd();
+    if (ymd) ping(key + '_' + ymd);
   }
 
   /* 방문: 같은 브라우저 세션에서는 1회만 */
